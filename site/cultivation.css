@@ -1,0 +1,22 @@
+#roots{grid-template-columns:repeat(4,1fr);gap:8px}
+#library [data-tier="0"]{--glow:#d4ccb0}#library [data-tier="1"]{--glow:#ffc864}#library [data-tier="2"]{--glow:#82ddff}#library [data-tier="3"]{--glow:#8affe3}#library [data-tier="4"]{--glow:#dab6ff}#library [data-tier="5"]{--glow:#ffb951}
+#library .lb-art{box-shadow:0 0 18px color-mix(in srgb,var(--glow,var(--el)) 58%,transparent);border-color:var(--glow,var(--el))}
+#library .lb-heading h2{color:var(--glow,var(--gold))}
+#library [data-tier="5"] .lb-art:before{animation:spin 18s infinite linear;border-color:var(--glow)}
+#roots button{font-size:16px;padding:7px 0}#roots svg{margin-bottom:4px;width:25px;height:25px}
+#play[data-view=library] #scene>:not(#library){display:none}
+#play:not([data-view=battle]) #spells{display:none}
+#spells{position:absolute;left:50%;translate:-50%;bottom:14%;display:flex;align-items:center;padding:4px 13px;gap:10px;background:#031919cf;border-radius:22px;border:1px solid var(--line);font-size:14px;color:#a6eee9;white-space:nowrap}
+#spells i{position:relative}#spells svg{width:31px;height:31px}#spells b:not(:empty){position:absolute;inset:0;border-radius:50%;background:#071a20bf;color:white;text-align:center;line-height:31px}
+.el0{color:#ffe48b}.el1{color:#a2ffb1}.el2{color:#74dcff}.el3{color:#ff916b}.el4{color:#efb371}
+.invoke{position:absolute;left:13%;top:37%;font:22px var(--title);text-shadow:0 2px 6px #000,0 0 8px #000;animation:damage .95s both}
+.invoke svg{width:36px;height:36px}
+.wave{position:absolute;left:28%;top:58%;width:20%;height:5%;border-radius:50%;background:white;box-shadow:0 0 12px 8px currentColor,inset 0 0 12px currentColor;animation:fly .62s both}
+.wave.shield,.wave.heal{top:36%;left:8%;height:42%;width:35%;background:transparent;animation:burst .85s both}
+.wave.thunder{rotate:-27deg;box-shadow:0 0 18px 10px #d798ff}
+@keyframes fly{0%{scale:0}65%{translate:190% -80%;scale:1}100%{translate:220% -80%;scale:.4 4;opacity:0}}
+.rite{font-size:21px;color:var(--gold);text-align:center}.rite svg{width:60px;height:60px}
+#content button{margin-bottom:6px}.quiet .wave{display:none}
+@media(prefers-reduced-motion:reduce){.wave{display:none}}
+@media(max-width:870px){#paths svg{width:26px;height:26px}#paths button{font-size:16px;gap:3px}#badge{left:0}#spells{bottom:16%;gap:6px;font-size:12px}#spells svg{width:27px;height:27px}.invoke{font-size:16px;left:5%;top:49%}.invoke svg{width:24px;height:24px}}
+@media(max-width:400px){#paths button{font-size:14px}#paths svg{width:23px;height:23px}#stats .line{flex-wrap:wrap}}

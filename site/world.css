@@ -1,0 +1,143 @@
+/* Game shell */
+.playing{background:linear-gradient(120deg,#102c2b,#041618 50%,#092323);min-height:100svh;font-family:'Microsoft JhengHei','PingFang TC',sans-serif;font-size:15px;--ink:#071c1c;--edge:1px solid #a38c564d;--title:'DFKai-SB','KaiTi','Songti TC',serif}
+.playing #dust,.playing .sky{display:none}
+.playing header{position:relative;top:auto;right:auto;margin:auto;max-width:1750px;padding:0 2%;height:76px;border-bottom:1px solid #947e4f99;background:linear-gradient(#10302e,#071918);box-shadow:0 4px 16px #0005}
+#banner{display:flex;align-items:center;gap:clamp(16px,3vw,70px);flex:1;white-space:nowrap}
+#banner h1{font-size:clamp(30px,3vw,44px);text-shadow:0 0 20px #efb44844}
+#banner h1:after{content:'仙';font:16px var(--title);display:inline-block;margin-left:5px;padding:3px;background:#913b2b;color:#ffdfac;border:1px solid #cd8868;rotate:6deg}
+#banner span{color:#c0cfc3;display:flex;align-items:center;gap:6px}
+#banner b{font-size:16px;color:#e7f2dc;font-weight:500}
+#banner svg{width:33px;height:33px}
+#banner #realm{font:21px var(--title);letter-spacing:2px;color:var(--gold);padding-left:3vw;border-left:1px solid var(--line)}
+#saveState{color:#91b9a9;font-size:13px}#quiet{height:auto;width:auto;accent-color:#288574}
+#play{max-width:1750px;display:grid;grid-template-columns:clamp(155px,13vw,225px) minmax(0,1fr) clamp(243px,21vw,340px);grid-template-rows:minmax(510px,1fr) clamp(150px,20vh,230px);height:max(710px,calc(100svh - 76px));padding:14px;gap:12px;margin:auto}
+#paths,aside,#journal{min-width:0;background:linear-gradient(145deg,#102e2cde,#061a1aea);border:var(--edge);box-shadow:inset 0 0 20px #0003;border-radius:6px}
+#paths{grid-row:span 2;display:flex;flex-direction:column;gap:6px;background:linear-gradient(#0b2223 60%,#051718bd),url(mountains.svg) 25% bottom/auto 48% no-repeat}
+.divider{display:flex;align-items:center;gap:8px;padding:21px 9px 12px;color:#cbb487;justify-content:center;font:17px var(--title)}
+.divider:before,.divider:after{content:'';height:1px;flex:1;background:linear-gradient(90deg,transparent,#b9a36d80)}.divider:after{rotate:180deg}
+#paths button,.sealed span{position:relative;display:flex;align-items:center;gap:10%;padding:0 0 0 13%;height:clamp(55px,7vh,82px);border:0;border-radius:0;background:none;font:21px var(--title);color:#d9d8bf;letter-spacing:3px}
+#paths svg{width:39px;height:39px;filter:drop-shadow(0 2px 4px #0007)}
+#paths button[aria-pressed=true]{background:linear-gradient(90deg,#1e6959,#17413699);box-shadow:inset 3px 0 #e8cb89,inset 0 1px #d8c18055,inset 0 -1px #d8c18055;color:#ffe5a9}
+#paths button[aria-pressed=true]:after{content:'◆';position:absolute;right:6%;font-size:10px}
+#badge{position:absolute;left:9%;top:5%;letter-spacing:0;border-radius:10px;background:#904329;color:#fff;padding:2px 5px;font:11px Arial}#badge:empty{display:none}
+.sealed{opacity:.65}.sealed span{height:clamp(49px,6.5vh,76px);font-size:19px}.sealed svg{filter:grayscale(.5)!important}
+aside{grid-row:span 2;padding:clamp(14px,1.6vw,28px);overflow:auto;line-height:1.7;color:#ccddd1}
+#identity{display:flex;align-items:center;gap:14px}
+#crest{display:grid;place-items:center;flex-shrink:0;border-radius:50%;width:56px;aspect-ratio:1;border:3px double #ceaf72;background:radial-gradient(#1d6251,#061c19);box-shadow:0 0 16px #56d99022}
+#crest svg{width:32px;height:32px;filter:drop-shadow(0 0 5px currentColor)}
+#player{font:24px var(--title);text-align:left;letter-spacing:1px;overflow-wrap:anywhere}
+#talent,#trait{color:#9ed4bc;font-size:14px}
+#play h3{font:20px var(--title);margin:clamp(16px,3vh,40px) 0 12px;border-bottom:var(--edge);padding-bottom:10px}
+.line{display:flex;align-items:center;justify-content:space-between;gap:5px}.line b{font-weight:500;font-variant-numeric:tabular-nums}
+#stats .line{padding:5px 0;border-bottom:1px dotted #b8b28620}#stats b{color:#f0dab0}
+#goal{color:#ffe0a2}#event{color:var(--jade)}#goal,#event{white-space:pre-line}
+#journal{display:flex;flex-direction:column;overflow:hidden}
+#filters{display:flex;gap:4px;padding:0 10px;border-bottom:var(--edge);background:#04171680}
+#filters button{border:none;background:none;color:#b0bfb4;border-radius:0;font-size:14px}
+#filters button[aria-pressed=true]{color:var(--gold);box-shadow:inset 0 -2px #e7c082}
+#entries{overflow:auto;line-height:1.85;padding:7px 18px;font-size:14px;color:#d4dfda;scrollbar-color:#44645d transparent}
+#entries time{font:13px monospace;color:#95aaa3}#entries b{margin:0 14px;color:var(--gold);font-weight:500}#entries [data-type=戰鬥] b{color:#f49f87}#entries [data-type=修行] b{color:var(--jade)}
+/* Illustrated stage */
+#scene{position:relative;isolation:isolate;overflow:hidden;border:1px solid #ad925e99;border-radius:6px;background:#0b2220;container-type:size}
+#vista,.mist,#grove,#effects,#sparks,#scene:after{position:absolute;inset:0;pointer-events:none}
+#vista{background:url(sanctuary.svg) center/100% 100% no-repeat,url(mountains.svg) 26% center/cover}
+#scene:after{content:'';box-shadow:inset 0 0 30px #01191899;border:1px solid #fceaaa35;inset:5px;z-index:2}
+.mist{inset:26% -30% 25%;background:radial-gradient(ellipse 36% 13% at 30% 46%,#d2fff990,transparent),radial-gradient(ellipse 42% 20% at 75% 58%,#e7fff585,transparent);animation:mist 24s infinite alternate ease-in-out}
+@keyframes mist{from{transform:translateX(-15%)}to{transform:translateX(15%)}}
+#sparks i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff9bb;box-shadow:0 0 8px 2px #f6e48b;animation:drift 6s infinite}
+#hero,#beast{position:absolute;bottom:29%;width:48%;left:26%;height:47%;animation:float 5s infinite alternate ease-in-out}
+#scene img{height:100%;width:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 6px 6px #06272077)}
+@keyframes float{to{transform:translateY(-8px)}}
+#aura,#seal{position:absolute;left:50%;translate:-50% -50%;border-radius:50%;pointer-events:none}
+#aura{width:min(60cqh,70cqw);aspect-ratio:1;top:48%;border:3px double #fff2afad;outline:1px solid #fff1ae85;outline-offset:10px;box-shadow:inset 0 0 60px #fff09355,0 0 20px #f7ffd586;animation:spin 72s linear infinite}
+#aura:before,#seal:before{content:'';position:absolute;inset:4%;border:1px solid #fff5bd;border-radius:50%;background:repeating-conic-gradient(#fff1a9 0 1deg,transparent 1deg 6deg);mask:radial-gradient(transparent 64%,black 64%)}
+#aura:after{content:'✧';color:#ffface;font-size:38px;position:absolute;left:50%;translate:-50% -50%;text-shadow:0 0 8px #fdc847}
+@keyframes spin{to{rotate:360deg}}
+#seal{top:68%;width:55%;height:12%;border:3px double #afffee;box-shadow:0 0 20px #81ffe7,inset 0 0 30px #61ffe1;background:#44f7bd38}
+#meditate,#progress,#controls,#battleHud{position:absolute;text-align:center;left:0;right:0;text-shadow:0 2px 5px #001716,0 0 8px #001716;color:#fff5d4}
+#meditate{top:0;padding:4% 0 8%;background:linear-gradient(#001718b8,transparent)}
+.location{font:clamp(24px,5cqh,42px) var(--title);margin-bottom:8px;letter-spacing:3px}
+#breath{font-size:14px;letter-spacing:2px}
+#progress,#controls{bottom:0;background:linear-gradient(transparent,#001513bf 28%,#021614f7);padding:5cqh 14% 3cqh}
+.meter{background:#031313d9;height:10px;border-radius:6px;margin:8px 0 14px;border:1px solid #a5bf90a6;overflow:hidden}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#228069,#79ffd0);transition:width .35s}
+#up,#fight{margin:auto;width:min(100%,330px);font:18px var(--title);padding:12px 4px;letter-spacing:1px}
+#up:disabled{opacity:1;color:#ddcfaf;background:#163631;box-shadow:none;border-color:#927e58}
+#up:enabled{animation:glow 2s infinite alternate}
+@keyframes glow{to{box-shadow:0 0 24px #ffd58580}}
+/* Combat and effects */
+#play:not([data-view=cult]) :is(#aura,#meditate,#progress),#play:not([data-view=battle]) :is(#grove,#battleHud,#beast,#controls),#play:not([data-view=items]) #items{display:none}
+[data-view=battle] #vista{background:url(mountains.svg) 27% center/cover;filter:hue-rotate(var(--hue,0deg))}
+#grove{background:url(bamboo.svg) center/100% 100%}
+#scene:not([data-zone="0"]) #grove{opacity:.28}
+[data-zone="1"]{--hue:32deg}[data-zone="2"]{--hue:75deg}[data-zone="3"]{--hue:112deg}[data-zone="4"]{--hue:200deg}[data-zone="5"]{--hue:59deg}
+[data-view=battle] #hero{width:40%;left:4%;height:40%;bottom:24%}
+[data-view=battle] #seal{left:24%;top:74%;width:38%;height:8%}
+#beast{left:54%;width:43%;height:45%;bottom:24%;animation-duration:2s}
+#battleHud{top:0;padding:18px 5% 9%;background:linear-gradient(#031719e6,#04151785 60%,transparent)}
+#zones{background:#0a2927;color:var(--gold);font-size:16px}
+.duel{display:flex;justify-content:space-between;margin-top:18px}.duel>div{width:42%;min-width:0}.duel span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.red i{background:linear-gradient(90deg,#b4422b,#ffaa87)}
+#controls{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-inline:8%}
+#fight{margin:0;width:42%;background:#123b32}
+#effects{z-index:4;overflow:hidden}
+.hit{position:absolute;top:44%;left:67%;font:bold 32px Georgia;color:#fff2b5;text-shadow:0 2px 4px #330900;animation:damage .95s both}
+.crit{font-size:clamp(23px,5cqw,44px);color:#ffbc73;text-shadow:0 0 10px #db3900,0 2px #4e1400}
+@keyframes damage{0%{scale:.6;opacity:0}25%{scale:1.18;opacity:1}100%{opacity:0;translate:0 -75px}}
+.slash{position:absolute;top:57%;left:28%;height:6%;width:54%;border-radius:100%;border-top:6px solid #fff;box-shadow:0 -6px 8px #abffe7;rotate:-13deg;animation:slash .48s both}
+@keyframes slash{from{scale:0;translate:-24%}50%{scale:1}to{translate:16%;opacity:0}}
+.flash{position:absolute;left:50%;translate:-50%;top:25%;padding:9px 6%;width:max-content;max-width:100%;background:linear-gradient(90deg,transparent,#041a18e8 14% 86%,transparent);text-align:center;color:var(--gold);font:20px var(--title);animation:reveal 2.4s both;text-shadow:0 1px 3px #000}
+.flash svg{width:48px;height:48px;margin-right:8px}
+.rare,.rise{border-block:1px solid currentColor;box-shadow:0 0 40px #ffe27d66;font-size:24px}
+.rare svg,.rise svg{filter:drop-shadow(0 0 8px #ffe17e);width:62px;height:62px}
+.rise{top:40%;font-size:clamp(22px,5cqw,40px)}
+.rise:before,.rare:before{content:'';position:absolute;inset:-160% -20%;background:radial-gradient(ellipse,#fffaca77,transparent 66%);animation:burst 1.2s both}
+@keyframes burst{from{scale:.1}to{scale:2;opacity:0}}
+@keyframes reveal{0%{opacity:0;scale:.75}15%,78%{opacity:1;scale:1}100%{opacity:0;translate:-50% -16px}}
+/* Equipment */
+#items{position:absolute;inset:0;overflow:auto;padding:0 4% 24px;background:linear-gradient(110deg,#071b1bfa,#102c29e8);scrollbar-color:#886d48 #061b19}
+[data-view=items] :is(#sparks,#seal,#hero,.mist){display:none}
+#gear,#bag{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#bag{grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr))}
+#bag p{grid-column:1/-1}
+article{display:flex;align-items:center;color:#ddd6be;gap:8px;padding:10px;border-bottom:1px solid #b9ad8150;font-size:14px;line-height:1.6;background:linear-gradient(90deg,#08201f88,transparent)}
+article svg{height:50px;width:50px;flex-shrink:0;filter:drop-shadow(0 3px 4px #0008)}
+article span{color:#c2d4c9}article footer{margin-left:auto;display:flex;flex-flow:row wrap;justify-content:end;gap:5px}
+article footer button{margin:0;font-size:14px;min-height:37px;padding:5px 8px}
+article button:first-child{background:#174136}
+#gear article{flex-direction:column;text-align:center;justify-content:center;border:1px solid #968a614d;background:radial-gradient(ellipse at 50% 0,#2b5249,#091e1ee0 80%);min-height:145px}
+#gear footer{margin:0}#gear svg{height:65px;width:65px}
+#gear small{display:block;font-size:12px;letter-spacing:2px;opacity:.85}
+#gear .grade2,#gear .grade3{border-color:currentColor}
+.empty{color:#aabbb5}.empty svg{filter:grayscale(1);opacity:.48}.grade1,.gain{color:#89edbe}.grade2{color:#8ecaff}.grade3{color:#ffce68}.loss{color:#ffab91}
+@media(max-width:1080px){
+  #play{grid-template-columns:125px minmax(0,1fr) 224px;gap:8px;padding:8px}
+  #paths button,.sealed span{padding-left:9%;gap:6%;font-size:18px}#saveState{display:none}
+  #banner{gap:16px}.playing header{gap:8px}
+  .duel .line{flex-direction:column}.duel span{max-width:100%}
+}
+@media(max-width:870px){
+  #play{display:flex;flex-direction:column;height:auto;padding:8px;gap:8px}
+  .playing header{height:auto;padding:8px 10px;gap:6px}
+  #banner{gap:10px;flex-wrap:wrap}#banner h1{font-size:26px}#banner #realm{font-size:16px;padding-left:8px}
+  #banner b,#banner span{font-size:13px}#banner svg{width:25px;height:25px}
+  #paths{flex-direction:row;background:#092221;gap:0}#paths button{height:52px;flex:1;justify-content:center;padding:0;letter-spacing:1px}
+  #paths svg{width:32px;height:32px}#paths button[aria-pressed=true]:after,.divider,.sealed{display:none}
+  #scene{height:clamp(440px,61svh,620px)}
+  #journal{order:1;height:180px}aside{order:2;display:grid;grid-template-columns:1fr 1fr;column-gap:16px}#stats{grid-column:2;grid-row:1/4}aside h3:first-of-type{display:none}
+  #play aside h3{margin:8px 0}#goal{grid-column:1;grid-row:5}#event{grid-column:2;grid-row:5}aside h3:last-of-type{grid-column:2;grid-row:4}
+  #profile,#identity{min-width:0}#crest{width:36px}#crest svg{width:22px}#player{font-size:19px}#identity{gap:6px}
+}
+@media(max-width:620px){
+  #banner{display:grid;grid-template-columns:max-content auto;gap:4px 9px}#banner #speed{display:none}#banner #wealth{grid-column:span 2}
+  #play{padding:5px}.playing header button{padding:8px}#scene{height:clamp(410px,57svh,540px)}
+  #vista{background-size:112% 100%,cover}#hero{width:72%;left:14%;height:43%}#seal{width:72%}
+  #progress{padding-inline:7%}#up,#fight{font-size:16px}.location{font-size:24px}#controls{padding-inline:5%;font-size:13px}
+  #filters{padding:0 3px}#filters button{flex:auto;padding:11px 4px}#entries{padding:6px 9px;font-size:13px}#entries b{margin:0 6px}
+  #entries time{font-size:11px}#items{padding:0 9px 18px}#gear{gap:4px}#gear article{padding:5px;font-size:12px}#gear svg{width:44px;height:44px}#gear footer button{min-width:57px}
+  #bag article{padding:7px 2px;gap:4px}#bag svg{width:38px}article footer button{min-height:42px}#bag footer{max-width:82px}
+  .flash{font-size:16px}.duel{font-size:14px}#stats,.playing aside{font-size:13px}#stats b{overflow-wrap:anywhere}
+}
+@media(max-width:375px){#banner h1{font-size:21px}#banner h1:after{display:none}#banner #realm{font-size:14px;letter-spacing:0}#banner{gap:3px}#paths button{font-size:16px}#badge{left:0}#filters button{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.slash,.rise:before,.rare:before{display:none}}
+.quiet *{animation:none!important;transition:none!important}.quiet .slash,.quiet .rise:before,.quiet .rare:before{display:none}

@@ -1,0 +1,12 @@
+#play[data-view=hall] #scene>:not(#hall,#effects){display:none}
+#play[data-view=hall] #effects .loot{display:none}
+#hall summary{cursor:pointer;padding:12px;color:var(--gold);border-block:var(--edge)}
+.ha-special>div{background:#09221fd9;padding:12px;border:var(--edge)}
+.ha-special svg{width:36px;height:36px}
+.ha-dose:nth-of-type(5) svg,.ha-dose:nth-of-type(6) svg{filter:drop-shadow(0 0 7px #ffd589)}
+.flash.herbDrop{top:8%;font-size:15px;color:#ffd594;padding-block:6px}
+.flash.furnaceFx{top:45%;font-size:20px;color:#baffea}
+.flash.explode{color:#ffa677;border-block:1px solid #d4522a;box-shadow:0 0 30px #d64d32b0;animation:reveal 2s both,quake .35s}
+.flash.perfect{color:#ffe27b;background:linear-gradient(90deg,transparent,#553305ed 15% 85%,transparent)}
+@keyframes quake{25%,75%{margin-left:-12px}50%{margin-left:12px}}
+@media(max-width:620px){#paths button{flex-direction:column;font-size:14px;height:62px}#badge{left:2%}.flash.furnaceFx{font-size:16px}}

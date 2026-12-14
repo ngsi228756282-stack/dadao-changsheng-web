@@ -1,0 +1,26 @@
+#items :is(#cleanTools,#refineBag,#batchBar){background:linear-gradient(115deg,#10383488,#051a1a);border-block:1px solid #ba9b554f;clear:both;color:#dbebdd}
+#items :is(#cleanTools,#refineBag) summary{cursor:pointer;color:var(--gold);padding:12px;font-size:15px}
+#cleanPolicy,#batchBar,#bagFilters{padding:10px}
+#items :is(.cleanGrid,#bagFilters,.batchQuick){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(135px,100%),1fr));gap:8px;align-items:end}
+#items :is(#cleanPolicy,#bagFilters,#batchBar) label{display:flex;flex-direction:column;gap:4px;font-size:14px;min-width:0;color:#c2ded0;margin:0}
+#items :is(#cleanPolicy,#bagFilters,#batchBar) label:has(input[type=checkbox]){display:inline-flex;align-items:center;flex-direction:row;min-height:42px;padding-right:10px}
+#items :is(#batchBar,#cleanPolicy,#bagFilters) input[type=checkbox]{width:19px;height:19px;accent-color:#3ea78d;flex:none}
+#items :is(#batchBar,#cleanPolicy,#bagFilters) :is(input:not([type=checkbox]),select){min-width:0;width:100%;padding:6px;font-size:15px;min-height:42px}
+#items #cleanPolicy fieldset{margin:12px 0 6px;min-width:0;border:1px solid #a9915552;color:#eaca8d;padding:2px 12px}
+#items :is(#cleanPolicy,#bagFilters,#batchBar) p{grid-column:1/-1;font-size:14px;line-height:1.6;color:#a6c8b7;margin:5px 0}
+#batchBar .batchButtons{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+#items #batchBar button,#batchTotal button,#bagConfirm button{flex:auto;padding:6px 10px;min-height:42px;font-size:15px}
+#batchBar summary{padding:8px 0;cursor:pointer;color:#f1c78e}
+#items.batching :is(#bulk,#salvage){display:none}
+#items #bag.choosing article{position:relative;padding-right:36px;align-items:center;min-height:78px;cursor:pointer}
+#items #bag.tiles.choosing article{padding:3px;min-height:0}
+#items #bag.choosing [data-pick-item]{position:absolute;inset:0;width:100%;height:100%;background:transparent;border:1px solid #ffffff1c;z-index:1;padding:0}
+#bag [data-pick-item]:after{content:'◇';position:absolute;right:2px;top:2px;width:24px;line-height:24px;background:#041c1cde;color:#dec492;font-size:19px;border-radius:6px}
+#items #bag.choosing [aria-pressed=true]{border:2px solid #95ffdb;background:#47d0b124;box-shadow:inset 0 0 12px #5fedb85c}
+#bag [data-pick-item][aria-pressed=true]:after{content:'✓';color:#062821;background:#87edc9}
+#items #bag{touch-action:pan-y;user-select:none;-webkit-touch-callout:none}
+#batchTotal{position:sticky;bottom:-22px;z-index:5;display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#092522fa;border-top:1px solid #b2955c;padding:10px;box-shadow:0 -8px 18px #021918c4;color:#ffdea1;font-size:15px}
+#chosenCount{flex:1 0 55%}#batchTotal [data-batch=sell]{background:#226552}
+#bagConfirm{width:min(440px,94vw);padding:22px;max-height:86svh;overflow:auto;line-height:1.7}
+#bagReceipt strong{color:#95efd2}.receiptActions{display:flex;gap:10px;align-items:center}.receiptActions .primary{width:auto;margin:0}
+@media(max-width:600px){#items #cleanPolicy,#items #bagFilters,#items #batchBar{padding:7px}#items #batchTotal{bottom:-18px;padding:7px}#chosenCount{flex-basis:100%;font-size:14px}#items #bagFilters,.cleanGrid,#items .batchQuick{grid-template-columns:repeat(2,minmax(0,1fr))}#items #batchMode{font-size:14px}#items .batchQuick label:first-child{grid-column:1/-1}}

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 700" preserveAspectRatio="none">
+<defs>
+ <linearGradient id="reeds"><stop stop-color="#02171a"/><stop offset=".5" stop-color="#103f39"/><stop offset="1" stop-color="#43836b"/></linearGradient>
+ <linearGradient id="shade" x2="0" y2="1"><stop stop-color="#062523" stop-opacity="0"/><stop offset=".69" stop-color="#072a25" stop-opacity=".2"/><stop offset="1" stop-color="#001916"/></linearGradient>
+ <path id="leaf" d="M0 0Q27 -16 73 14Q29 1 0 0"/>
+ <g id="sprig" fill="#062724">
+ <path d="M-24 46Q3 5 68 -12Q8 10 -24 46"/>
+ <use xlink:href="#leaf" transform="translate(5 16) rotate(-70)"/><use xlink:href="#leaf" transform="translate(1 19) rotate(46)"/>
+ <use xlink:href="#leaf" transform="translate(28 4) rotate(14)"/><use xlink:href="#leaf" transform="translate(38 -1) rotate(-53)"/>
+ <use xlink:href="#leaf" transform="translate(50 -5) rotate(32)"/><use xlink:href="#leaf" transform="translate(56 -9) rotate(-13)"/>
+ </g>
+ <g id="node"><path fill="url(#reeds)" d="M0 0Q5 85 1 149L23 149Q19 60 24 0Z"/><path fill="#051c1a" stroke="#557962" d="M0 0Q11 -5 24 0L25 6H-2Z"/></g>
+ <g id="stem"><use xlink:href="#node"/><use xlink:href="#node" y="147"/><use xlink:href="#node" y="294"/><use xlink:href="#node" y="441"/><use xlink:href="#node" y="588"/><use xlink:href="#node" y="735"/>
+ <use xlink:href="#sprig" x="41" y="110"/><use xlink:href="#sprig" transform="translate(-6 260) scale(-1 1)"/>
+ <use xlink:href="#sprig" transform="translate(39 394) rotate(-16)"/><use xlink:href="#sprig" x="36" y="550"/>
+ </g>
+ <g id="edge"><use xlink:href="#stem" transform="translate(260 -50) rotate(14) scale(.46 1)" opacity=".3"/>
+ <use xlink:href="#stem" transform="translate(100 -130) rotate(-6) scale(.32 1)" opacity=".4"/>
+ <use xlink:href="#stem" transform="translate(138 -70) rotate(10) scale(.69 1)"/>
+ <use xlink:href="#stem" transform="translate(-13 -36) rotate(-7)"/>
+ <use xlink:href="#sprig" transform="translate(138 64) scale(1.8)"/><use xlink:href="#sprig" transform="translate(34 258) rotate(23) scale(1.4)"/>
+ <use xlink:href="#sprig" transform="translate(43 546) rotate(-25) scale(2)"/>
+ </g>
+</defs>
+<rect width="1000" height="700" fill="url(#shade)"/>
+<path d="M0 508L75 500L237 523L310 509L465 534L579 517L781 500L911 523L1000 504V700H0Z" fill="#09221f"/>
+<use xlink:href="#edge"/><use xlink:href="#edge" transform="translate(1000 -29) scale(-.83 1.08)"/>
+</svg>

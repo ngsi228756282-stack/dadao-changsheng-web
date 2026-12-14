@@ -1,0 +1,29 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 268">
+<title>幽影豹</title>
+<defs>
+<linearGradient id="ink" x2=".14" y2="1"><stop stop-color="#d6a4ff"/><stop offset=".13" stop-color="#7453a8"/><stop offset=".45" stop-color="#302657"/><stop offset=".85" stop-color="#100d25"/><stop offset="1" stop-color="#422464"/></linearGradient>
+<linearGradient id="mist"><stop stop-color="#7020db"/><stop offset=".66" stop-color="#df86ff"/><stop offset="1" stop-color="#956cff" stop-opacity="0"/></linearGradient>
+<radialGradient id="g"><stop stop-color="#fff"/><stop offset=".3" stop-color="#ff2dbc"/><stop offset="1" stop-color="#ff28ea" stop-opacity="0"/></radialGradient>
+<pattern id="spots" width="40" height="29" patternUnits="userSpaceOnUse" patternTransform="rotate(-19)"><path fill="#100e2b" d="M3 8Q4 0 12 4L7 7 5 11ZM16 4Q26 11 10 14L16 9ZM23 24Q21 14 33 17L27 20 30 26ZM34 25L36 17Q42 23 34 25Z"/></pattern>
+<path id="body" d="M97 151Q156 82 228 106C297 125 349 49 399 85Q432 103 432 143L417 182 387 149Q346 123 282 168Q251 188 193 182L139 204Z"/>
+<g id="paw"><path fill="url(#ink)" stroke="#130d2e" stroke-width="3" d="M59 2L32 15Q4 9 3 34L48 35 74 19Z"/><path fill="#e6c8ff" d="M2 38L4 28 11 25ZM14 38L16 28 24 25ZM29 38L32 28 39 26Z"/></g>
+</defs>
+<path fill="url(#mist)" d="M326 96C397 81 355 19 457 6Q409 17 409 42Q437 21 490 36C422 31 443 108 369 114ZM171 123Q233 45 335 49Q261 60 259 95L301 80Q259 120 171 123"/>
+<path fill="url(#ink)" stroke="#20143f" stroke-width="3" d="M385 90C460 127 516 45 440 53C357 64 279 49 300 20Q310 9 322 18Q285 42 415 30C526 16 528 119 421 125Z"/>
+<path fill="#bb90ff" d="M409 112Q533 72 450 34Q551 69 409 112M301 19C314 48 254 57 239 33Q269 51 301 19"/>
+<path fill="#130e2c" stroke="#49316b" stroke-width="2" d="M177 146L230 186 178 231 152 229 177 183 147 166ZM378 119Q398 186 452 196L411 239 435 242Q486 214 486 184Q437 148 420 110Z"/>
+<use href="#paw" x="111" y="202"/><use href="#paw" x="377" y="210"/>
+<use href="#body" fill="url(#ink)" stroke="#1b1230" stroke-width="3"/><use href="#body" fill="url(#spots)"/>
+<path fill="url(#ink)" stroke="#130c2c" stroke-width="3" d="M390 98Q320 89 317 170L360 206 338 229 317 240 351 254Q399 227 403 194L377 162Q412 144 390 98ZM181 117Q138 119 128 177L116 209 66 227 67 251Q115 247 155 227Q219 167 181 117Z"/>
+<path fill="url(#spots)" d="M386 106Q329 96 323 166L354 190Q391 154 386 106ZM177 124Q153 130 133 188L155 207Q200 155 177 124Z"/>
+<use href="#paw" x="20" y="223"/><use href="#paw" x="288" y="223"/>
+<path fill="url(#mist)" d="M65 233L125 213 124 222ZM141 215Q203 167 180 134Q202 174 141 215M331 155Q348 96 396 101Q341 81 331 155M327 170L373 203 354 228 386 202ZM208 119Q253 151 337 94Q247 143 208 119M312 136Q293 161 226 166Q280 168 312 136"/>
+<path fill="url(#ink)" stroke="#150d29" stroke-width="3" d="M44 147Q17 94 78 122L107 120Q118 84 143 98Q160 107 136 143L152 140 131 161 145 161 110 178 95 202 58 210 34 199 29 180 41 168Z"/>
+<path fill="#120b25" d="M48 143Q29 107 66 126ZM114 138Q117 101 140 105Q145 111 114 138M31 179L53 180 45 192 37 190ZM54 148L84 150 116 137 98 156 111 157 74 171 79 162ZM43 151L52 160 44 164ZM39 193L48 197 77 183 96 182 62 204 45 202Z"/>
+<path fill="#ad8bdd" d="M35 176L54 164 48 177ZM59 187L80 169 101 169 78 179ZM65 145L82 126 92 131 101 119 92 142 83 136ZM44 183L36 181 38 185Z"/>
+<ellipse fill="url(#g)" cx="86" cy="156" rx="26" ry="18"/><circle fill="url(#g)" cx="47" cy="156" r="12"/>
+<path fill="#fff4ed" d="M72 155L100 150Q85 167 72 155M43 155L51 160 45 161ZM56 194L64 190 62 202ZM76 186L82 184 80 191Z"/>
+<g fill="none" stroke="#c595fc" stroke-width="1.4"><path d="M59 185Q37 184 6 204M64 186Q38 192 14 217M40 175L6 166M127 121Q132 104 140 108M407 80C372 46 214 94 202 57Q200 37 228 35"/></g>
+<path fill="none" stroke="#ffcf94" stroke-width="2" d="M87 216Q175 176 145 111M100 215Q165 189 154 125M113 196L126 203 117 226 105 213Z"/>
+<path fill="#fc79ef" d="M114 202L121 206 116 219 110 212ZM239 62L242 76 253 80 242 83 239 99 235 83 225 80 235 76ZM469 120L473 131 484 136 473 138 469 154 466 138 456 135 466 131Z"/>
+</svg>

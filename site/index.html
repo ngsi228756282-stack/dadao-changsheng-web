@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大道長生 · 放置修仙</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="world.css">
+<link rel="stylesheet" href="library.css">
+<link rel="stylesheet" href="cultivation.css">
+<link rel="stylesheet" href="hall.css">
+<link rel="stylesheet" href="fire.css">
+<link rel="stylesheet" href="valley.css">
+<link rel="stylesheet" href="mount.css">
+<link rel="stylesheet" href="travel.css">
+<link rel="stylesheet" href="destiny.css">
+<link rel="stylesheet" href="society-map.css">
+<link rel="stylesheet" href="polish.css">
+<link rel="stylesheet" href="wardrobe.css">
+<link rel="stylesheet" href="jade.css">
+<link rel="stylesheet" href="cinema.css">
+<link rel="stylesheet" href="jade-art.css">
+<link rel="icon" href="seal.svg" type="image/svg+xml">
+<link rel="manifest" href="./site.webmanifest"><link rel="apple-touch-icon" href="./icon-180.png"><meta name="theme-color" content="#0c3940"><meta name="apple-mobile-web-app-capable" content="yes"><script defer src="./install.js"></script><body>
+<div id="opening" aria-hidden="true"><img src="seal.svg" alt="">大道長生</div>
+<div class="sky"></div><div id="dust"></div>
+<header><div id="banner" hidden><h1>大道長生</h1><span id="realm"></span><span id="wealth"><i data-art="stone"></i><b id="stones"></b> 靈石</span><span id="speed"><i data-art="lotus"></i><b id="rate"></b></span></div><span id="saveState"></span><button id="help" title="修行指南" aria-label="修行指南"></button><button id="storage" title="設定與存檔" aria-label="設定與存檔"></button></header>
+<main id="start">
+  <section class="brand"><img src="seal.svg" alt=""><h1>大道長生</h1><small>一念入道　萬載長生</small></section>
+  <form class="panel" id="create">
+    <div class="ornament"><i id="lotus"></i></div>
+    <h2>初入仙途</h2>
+    <section id="person"></section>
+    <label for="name">道號</label>
+    <div class="field"><input id="name" maxlength="10" placeholder="請輸入道號" autocomplete="off"><button type="button" id="dice" title="隨機道號" aria-label="隨機道號"></button></div>
+    <div class="label">本命靈根 <small>五行擇一</small></div>
+    <div id="roots"></div><div id="gift"></div>
+    <button class="primary enter">踏入仙途</button>
+    <button type="button" class="link" id="restore">匯入存檔</button>
+  </form>
+</main>
+<main id="play" hidden>
+  <nav id="paths" aria-label="修行導覽">
+    <div id="shortcuts"><button id="manage">託管總覽</button><button id="guide">修行引導</button></div>
+    <div class="divider">仙 途</div>
+    <button data-view="cult"><i data-art="lotus"></i>修煉</button>
+    <button data-view="battle"><i data-art="fight"></i>歷練</button>
+    <button data-view="library"><i data-art="book"></i>功法</button>
+    <button data-view="hall"><i data-art="pill"></i>煉丹</button>
+    <button data-view="home"><i data-art="cave"></i>洞府</button>
+    <button data-view="sect"><i data-art="sect"></i>宗門</button>
+    <button data-view="items"><i data-art="bag"></i>裝備<small id="badge"></small></button>
+    <button data-view="trip"><i data-art="portal"></i>秘境</button>
+    <button data-view="tao"><i data-art="lotus"></i>天道</button>
+    <button data-view="realm"><i data-art="cave"></i>世界</button>
+  </nav>
+  <section id="scene">
+    <canvas id="weather" aria-hidden="true"></canvas>
+    <div id="vista"><div class="falls"></div><div class="bank"></div><div class="dusk"></div></div><div class="mist"></div><div id="grove"></div>
+    <div id="aura"></div><div id="seal"></div><div id="hero"><img src="hero.svg" alt="修行中的仙士"></div>
+    <div id="duelist"></div><div id="beast"><img id="monster" alt=""></div><div id="effects" aria-hidden="true"></div>
+    <div id="meditate"><div class="location">雲 岫 洞 府</div><span id="breath"></span></div>
+    <div id="progress"><div class="line"><span id="xpTitle"></span><b id="xp"></b></div><div class="meter"><i id="xpBar"></i></div><button id="up" class="primary"></button></div>
+    <div id="battleHud"><select id="zones" aria-label="歷練地點"></select><div class="duel"><div><div class="line"><span id="fighter"></span><b id="hp"></b></div><div class="meter"><i id="hpBar"></i></div></div><div><div class="line"><span id="foe"></span><b id="enemy"></b></div><div class="meter red"><i id="enemyBar"></i></div></div></div></div>
+    <div id="controls"><span id="status"></span><button id="fight"></button></div>
+    <div id="spells"></div><section id="library"></section>
+    <section id="hall"></section>
+    <section id="valley"></section>
+    <section id="mount"></section>
+    <section id="horizon"></section>
+    <section id="summit"></section>
+    <section id="societyMap"></section>
+    <section id="items" aria-label="裝備與乾坤袋">
+      <div id="dressing">
+        <div id="portrait"><div class="mandala"></div><img id="fullHero" src="immortal.svg" alt="全身修士立繪"><div id="outfitLayer"></div><div id="soul" hidden></div></div>
+        <div id="gearName"></div><div id="gear"></div><div id="bondRank"></div><div id="suits"></div>
+      </div>
+      <button id="openBag">乾坤袋 ↓</button><button id="dress">衣櫥 · 易容</button>
+      <details id="kitTools"><summary>裝備配置與託管</summary>
+        <div class="lootRules"><label>歷練凡品 <select id="dispose"><option>保留</option><option>自動出售</option><option>自動分解</option></select></label><label>自動鎖定 <select id="sealRule"><option value="6">關閉</option><option value="1">良品以上</option><option value="2">珍品以上</option><option value="3">極品以上</option><option value="4">仙品以上</option><option value="5">道品</option></select></label></div>
+        <p>凡品規則只處理歷練新掉落，不清舊物。首勝不拆售。分解需煉器室。滿袋開鎖定會停普通歷練，否則凡良折售，珍品以上轉待領；兩處全滿則暫停裝備掉落。秘境篩選不回收珍品以上。</p>
+        <div id="outfits"></div><div class="bagtools"><select id="kitStyle" aria-label="流派偏好"></select><select id="kitQuality" aria-label="自動裝備最低品質"></select><button id="autoGear" data-gear="auto" data-num="0">自動換裝</button><button data-gear="optimize" data-num="0">一鍵擇優</button></div>
+        <p>每十秒擇優，依基值、品質、偏好詞條與套裝估分。不替換鎖定、配置中、已覺醒、已結契或套裝中的穿戴物。保存配置可防出售、分解與作為傳承來源。套裝兩件啟用秘境戰法，四件再加全域戰法。</p>
+      </details>
+      <details id="cleanTools"><summary>智慧清理 · 預設關閉</summary><div id="cleanPolicy"></div></details>
+      <div class="bagHeading"><h3 id="count"></h3><button id="batchMode" aria-pressed="false">批量管理</button><button id="bagLayout" aria-pressed="false">圖示格</button><button id="backGear">回裝備</button></div>
+      <section id="overflow"><span id="auditBag"></span><button id="claimLoot">取回待領</button><button id="salvage">批拆素凡品</button></section>
+      <details id="refineBag"><summary>進階篩選 · 境界、五行、套裝與評分</summary><div id="bagFilters"></div></details>
+      <section id="batchBar" hidden></section>
+      <div class="bagtools"><input type="search" id="bagQuery" placeholder="搜尋裝備" aria-label="搜尋裝備"><select id="bagSlot" aria-label="裝備分類"></select><select id="bagGrade" aria-label="最低品質"><option value="0">全部品質</option><option value="1">良品以上</option><option value="2">珍品以上</option><option value="3">極品</option></select><select id="bagSort" aria-label="背包排序"><option value="score">流派評分</option><option value="time">入袋順序</option><option value="grade">品質優先</option><option value="slot">部位與屬性</option></select><button id="bulk">批售普通凡品</button></div><div id="bag"></div></section>
+  </section>
+  <aside>
+    <div id="identity"><div class="face"><div id="crest"></div></div><div><h2 id="player"></h2><span id="talent"></span></div></div>
+    <p id="trait"></p><small id="birth"></small><h3>角色屬性</h3><div id="stats"></div>
+    <h3>修行目標</h3><div id="goal"></div>
+    <h3>歷練動態</h3><div id="event"></div>
+  </aside>
+  <aside id="land"></aside>
+  <aside id="court"></aside>
+  <aside id="trail"></aside>
+  <aside id="oracle"></aside>
+  <aside id="gazette"></aside>
+  <section id="journal"><button id="fold" aria-controls="entries">收合</button><div id="filters"><button data-log="全部">全部</button><button data-log="戰鬥">戰鬥</button><button data-log="修行">修仙日誌</button><button data-log="洞府">洞府</button><button data-log="系統">系統</button></div><div id="entries" tabindex="0" aria-label="即時紀錄"></div></section>
+</main>
+<dialog id="modal" class="panel"><button id="close" aria-label="關閉">×</button><h3 id="heading"></h3><div id="content"></div></dialog>
+<dialog id="desk" class="panel"><button id="dismiss" aria-label="關閉">×</button><div id="deskTabs"></div><div id="deskBody"></div></dialog>
+<dialog id="inspection" class="panel"><button id="inspectClose" aria-label="關閉">×</button><div id="inspectBody"></div><output id="craftNote" hidden></output></dialog>
+<input hidden id="file" type="file" accept=".json"><output id="notice" hidden></output>
+<dialog id="closet" class="panel"><h2>雲裳錄</h2><div id="editor"></div><button id="applyLook" class="primary">套用外觀</button><button id="defaultLook">恢復預設</button><button id="leaveLook">取消</button></dialog>
+<link rel="stylesheet" href="collection.css">
+<link rel="stylesheet" href="bag.css">
+<dialog id="bagConfirm" class="panel" aria-labelledby="bagHeading"><h2 id="bagHeading"></h2><div id="bagReceipt"></div><div class="receiptActions"><button id="cancelTrade">取消</button><button id="executeTrade" class="primary"></button></div></dialog>
+<script src="data.js"></script><script src="equipment.js"></script><script src="heaven.js"></script><script src="chronicle.js"></script><script src="bazaar.js"></script><script src="bonds.js"></script><script src="sects.js"></script><script src="duties.js"></script><script src="legacy.js"></script><script src="arena.js"></script><script src="relations.js"></script><script src="society.js"></script>
+<script src="dao.js"></script><script src="formulas.js"></script><script src="alchemy.js"></script>
+<script src="atlas.js"></script><script src="clash.js"></script><script src="relics.js"></script><script src="omens.js"></script><script src="journey.js"></script>
+<script src="workshop.js"></script><script src="estate.js"></script><script src="game.js"></script><script src="save.js"></script><script src="icons.js"></script><script src="art.js"></script>
+<script src="herb-art.js"></script><script src="library.js"></script><script src="hall.js"></script><script src="pavilion.js"></script><script src="valley.js"></script><script src="elders.js"></script><script src="mount.js"></script>
+<dialog id="vision"><div id="bolts"></div><div id="omens"></div><button id="skip">跳過演出</button></dialog>
+<script src="collection.js"></script><script src="bag.js"></script><script src="score.js"></script><script src="actors.js"></script><script src="jade-art.js"></script><script src="cinema.js"></script><script src="atmosphere.js"></script>
+<script src="boss-art.js"></script><script src="travel.js"></script><script src="destiny.js"></script><script src="society-map.js"></script><script src="regalia.js"></script><script src="wardrobe.js"></script><script src="world.js"></script><script src="desk.js"></script><script src="ui.js"></script>
+</body></html>

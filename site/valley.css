@@ -1,0 +1,36 @@
+#play:not([data-view=home]) :is(#land,#valley),#play[data-view=home] aside:not(#land),#play[data-view=home] #scene>:not(#valley,#effects,#sparks),#play[data-view=home] #effects>:not(.rise){display:none}
+#valley,.mountain,.current{position:absolute;inset:0;overflow:hidden}
+.mountain{background:url(valley.svg) center/100% 100%;animation:sunCycle 180s ease-in-out infinite}
+@keyframes sunCycle{0%,100%{filter:brightness(1.16) saturate(1.08)}50%{filter:brightness(.64) hue-rotate(24deg)}}
+.fall{position:absolute;top:13%;left:47%;width:4%;height:27%;background:repeating-linear-gradient(165deg,transparent 0 12px,#cffaff66 15px,transparent 26px);mask:linear-gradient(transparent,#000,transparent);animation:waterfall 1.6s infinite linear}
+@keyframes waterfall{to{background-position:0 108px}}
+.ripple{position:absolute;top:44%;left:44%;height:5%;width:14%;border-radius:50%;border:1px solid #c4ffff;animation:pool 3s infinite}
+@keyframes pool{from{scale:.25}to{scale:1.7;opacity:0}}
+.current{background:radial-gradient(ellipse 18% 4% at 38% 58%,#68edd158,transparent);animation:mist 9s alternate infinite}
+#valley .site{position:absolute;translate:-50% -75%;width:19%;height:20%;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:end;background:none;border:0;z-index:1}
+#valley .site i{width:100%;height:76%;display:block;filter:drop-shadow(0 4px 5px #021415bb)}
+#valley .site svg{height:100%;width:100%;overflow:visible}
+#valley .site[data-lv="0"] i{opacity:.69;filter:grayscale(.45)}#valley .locked i{opacity:.44!important}
+#valley .site span,.buildtime{padding:3px 9px;background:linear-gradient(90deg,transparent,#021b1bef 13% 87%,transparent);color:#fff3c9;font:clamp(13px,2cqw,20px) var(--title);white-space:nowrap;text-shadow:0 2px 2px black}
+#valley .site[aria-pressed=true] i{opacity:1;filter:drop-shadow(0 0 10px #ffdb71)}
+#valley .site[aria-pressed=true] span{background:#164639;color:#ffe599;border-block:1px solid #ffe19f}
+#valley .site[data-site="2"]:before{content:'';position:absolute;top:18%;width:80%;height:42%;border:3px double #95ffe4;border-radius:100%;animation:pool 4s infinite}
+.chapters{position:absolute;top:3%;width:100%;display:flex;align-items:center;gap:6px;justify-content:center;z-index:2}
+.chapters button{background:#051f20d9;font:18px var(--title);padding:9px 18px}
+.chapters button[aria-pressed=true]{border-color:var(--jade);color:var(--jade)}
+.buildtime{position:absolute;bottom:1.3%;left:50%;translate:-50%;font:14px sans-serif}
+.animal,.sprouts{position:absolute;pointer-events:none;z-index:2}
+.animal{width:9%;height:9%;left:75%;top:63%;animation:roam 8s infinite alternate}
+@keyframes roam{to{translate:90% -18%}}
+.sprouts{top:63%;left:12%;width:16%;display:grid;grid-template-columns:repeat(3,1fr)}.sprouts svg{width:100%;height:4cqh}
+#land{display:block;scrollbar-width:thin;overflow-wrap:anywhere;padding:16px;line-height:1.6}
+#play #land h3{margin-top:5px}#land p{font-size:14px;margin:10px 0;color:#c5d8c9}
+#land button,#land input,#land select{max-width:100%;padding:8px 9px;font-size:14px;margin:3px;letter-spacing:0;min-height:39px}
+#land input,#land select{width:100%;color:#d1f4e5}
+#land button[data-key=build]{background:#1a503f;width:97%}
+#land label{margin:10px 0;font-size:14px;color:var(--gold);letter-spacing:1px}
+.parcel{border-top:var(--edge);padding:9px 0}.parcel progress{width:100%;accent-color:#67d596}.parcel img{width:48px;height:44px;vertical-align:middle;margin-right:6px}
+#entries [data-type=洞府] b{color:#a8deff}
+@media(max-width:870px){#play[data-view=home] #scene{height:clamp(392px,85vw,550px)}#land{max-height:420px;order:0}#land button{min-height:43px}}
+@media(max-width:620px){#paths button{min-width:0;font-size:13px}.chapters button{font-size:16px;padding:8px 11px}#valley .site{width:21%}#valley .site span{font-size:12px;padding:3px}#filters button{padding:10px 2px;font-size:12px}#filters{gap:0}.buildtime{font-size:12px}}
+@media(prefers-reduced-motion:reduce){#valley *{animation:none!important}}

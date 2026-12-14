@@ -1,0 +1,58 @@
+/* Plate order: sky, waterfalls, bank, atmosphere, actors, interface. */
+#play:is([data-view=cult],[data-view=battle]) #vista{animation:none;filter:none;background:url(cloud-sea.webp) center/100% 100%}
+#vista{overflow:hidden}#play:not([data-view=cult],[data-view=battle]) #vista>div{display:none}
+#vista>div{position:absolute;inset:0;pointer-events:none}
+.falls{background:url(pine-falls.webp) center/100% 100%;animation:farPines 26s ease-in-out infinite alternate}
+.bank{background:url(pine-bank.webp) center/100% 100%;animation:farPines 15s ease-in-out infinite alternate-reverse}
+.dusk{transition:opacity 2.8s;opacity:0;background:linear-gradient(#0b143fbd,#09204e4d,#02113180);mix-blend-mode:multiply}
+.moonlit .dusk{opacity:.85}
+#play[data-view=battle] #scene[data-zone="0"] .bank{display:none}
+#play[data-view=battle] #scene:not([data-zone="0"]) #grove{display:none}
+#play[data-view=battle] #scene:is([data-zone="1"],[data-zone="3"]) .bank{inset:72% 0 0;background:linear-gradient(#95d7db6b,#051e30),url(cloud-sea.webp) center 63%/100% 390%;transform:scaleY(-1);animation:tidal 8s alternate infinite}
+#play[data-view=battle] #scene[data-zone="4"] .falls{display:none}
+#play[data-view=battle] #scene[data-zone="5"] .bank{background:url(sanctuary.svg) center/cover}
+.falls:after{content:'';position:absolute;inset:45% 18% 9% 78%;background:repeating-linear-gradient(0deg,transparent 1%,#d4fffc70 10%,transparent 15%);filter:blur(5px);animation:currentFlow 4s linear infinite}
+.tr-world:after,.cloudgate:after{content:'';position:absolute;inset:0;background:url(cloud-sea.webp) 0 50%/125% auto;opacity:.19;mix-blend-mode:screen;mask:linear-gradient(transparent,black,transparent);animation:mapClouds 36s linear alternate infinite;pointer-events:none}
+.cloudgate{background:linear-gradient(#04172aac,#06182566),url(cloud-sea.webp) center/cover}
+#scene[data-view] .rig,.rig{height:100%;width:100%;display:block;overflow:visible;pointer-events:none;filter:drop-shadow(0 5px 5px #02172277)}
+#duelist{display:none;position:absolute;left:10%;bottom:24%;width:40%;height:56%;pointer-events:none}
+#play[data-view=battle] #duelist{display:block}#play[data-view=battle] :is(#hero,#seal){display:none}
+#play[data-view=battle] #beast{animation:none;height:43%;filter:drop-shadow(0 7px 5px #0006)}
+#scene:not([data-zone="0"]) .wolf,#scene[data-zone="0"] #beast:has(.wolf)>img,#portrait:has(.stand) #fullHero{display:none}
+#outfitLayer .stand{filter:drop-shadow(0 4px 10px #001921)}#portrait[data-robe="1"] .stand{filter:drop-shadow(0 0 8px #edca87)}#portrait[data-robe="2"] .stand{filter:drop-shadow(0 0 8px #bfaaff)}
+.rig :is([data-part=torso],[data-part=sleeves],.faceRig){transform-origin:300px 460px;animation:chest 4.5s ease-in-out infinite}
+.rig [data-part=sashes]{transform-origin:300px 431px;animation:silkWind 3.6s ease-in-out infinite alternate}
+.rig [data-part=robe]{transform-origin:300px 432px;animation:silkWind 6.3s ease-in-out infinite alternate-reverse}
+.rig [data-part=back],.rig .locks{transform-origin:306px 108px;animation:hairWind 4s ease-in-out infinite alternate}
+.rig .eyes{transform-origin:298px 144px;animation:blink 5.3s infinite}
+.duel .held{rotate:35deg;transform-origin:0 0}.duel [data-part=boots]{transform-origin:300px 838px;scale:1.19 1}
+.duel [data-part=sashes]{animation-duration:1.9s}
+.wolf .snout{transform-origin:130px 121px;animation:sniff 2.8s infinite ease-in-out}
+.wolf .tail{transform-origin:345px 90px;animation:wag 1.8s ease-in-out alternate infinite}.wolfEye{animation:blink 4s infinite;transform-origin:80px 104px}
+.tr-foe.raging{filter:drop-shadow(0 4px 13px #ec6834)}.tr-foe.charging:before{content:'';position:absolute;inset:15%;border-radius:50%;border:6px double #fff3b4;animation:gather 1s linear infinite}
+.tr-foe[data-phase="2"] svg{rotate:-5deg}.tr-foe[data-phase="3"] svg{scale:1.08;translate:-5% -4%}
+.tr-route{background:linear-gradient(90deg,transparent,#092f31e6,transparent)}
+.cineNote{position:absolute;z-index:8;left:50%;top:34%;pointer-events:none;color:#fff1b1;text-align:center;background:linear-gradient(90deg,transparent,#061b20ed 15% 85%,transparent);padding:9px 26px;max-width:92%;font:19px var(--title);text-shadow:0 2px 3px #000}
+.cineNote.aid{left:29%;top:30%;max-width:53%;font:14px/1.4 sans-serif;color:#a9ffe8;padding:5px 12px}
+.impact{pointer-events:none;position:absolute;left:75%;top:55%;width:min(31cqw,36cqh);aspect-ratio:1;translate:-50% -50%;z-index:4}
+.impact i{position:absolute;inset:0 49% 58%;background:linear-gradient(transparent,var(--element),white);transform-origin:50% 119%;border-radius:50%}
+.impact.burn i{width:16%;border-radius:100% 0 60% 40%;background:linear-gradient(#ff571400,#ff6610,#fff4b0)}
+.impact.thunder i{width:16%;clip-path:polygon(50% 0,10% 62%,49% 59%,23% 100%,100% 39%,61% 45%);background:#efffff}
+.impact.poison{background:radial-gradient(#b3ff8d,#5d98388c,transparent 70%)}.impact.poison i{border:2px solid #d7ffa9;width:14%;top:23%;background:transparent;transform-origin:50% 143%}
+.impact:is(.heal,.shield,.void){left:25%;border:5px double #aaf6d9;border-radius:50%}
+.ha-hero{background:radial-gradient(ellipse at bottom,#8b4e2166,#07171cbb),url(pine-falls.webp) center/cover,url(cloud-sea.webp) center/cover}
+.herbToss,.ember{position:absolute!important;left:50%!important;top:48%;z-index:6;width:4px!important;height:14px!important;background:#ffd483!important;border-radius:80% 0;pointer-events:none;animation:none!important;opacity:1!important}
+.ha-hero .herbToss{width:10px!important;height:24px!important;background:linear-gradient(45deg,#2e8152,#def096)!important}
+#vision:before{display:none}.visionRig{position:absolute;inset:10% 15% 20%;pointer-events:none}#vision.shadow .visionRig{filter:grayscale(1) brightness(.42)}
+#vision.ascend{background:linear-gradient(#52341277,transparent),url(cloud-sea.webp) center/cover}
+#play #journal{border:none;background:#06191bed}#entries{font-size:14px;line-height:1.55}
+@media(min-width:871px){body:not(.folded) #play{grid-template-rows:minmax(510px,1fr) clamp(125px,16vh,185px)}#paths button[data-view]{height:clamp(49px,6.2vh,75px)}}
+@media(max-width:870px){#play #journal:not(:has([hidden])){height:152px}#play #filters button,#play #fold{min-height:42px}#play #entries{font-size:14px}#play #gear .socket{min-height:42px}#duelist{width:52%;left:2%;bottom:29%}.cineNote{font-size:16px}}
+@container(max-width:560px){#play[data-view=battle] #duelist{height:42%;width:48%;left:3%;bottom:26%}#play[data-view=battle] #beast{bottom:22%;height:40%}#effects .hit{left:65%}}
+@keyframes mapClouds{to{background-position:100% 50%}}@keyframes farPines{from{scale:1.035;translate:-1%}to{scale:1.035;translate:1%}}
+@keyframes currentFlow{to{background-position:0 300px}}@keyframes tidal{from{background-position:50% 60%}to{background-position:50% 58%}}
+@keyframes chest{50%{scale:1.006 1.018}}@keyframes silkWind{from{rotate:-1deg}to{rotate:2.3deg}}@keyframes hairWind{from{rotate:-1deg}to{rotate:4deg}}
+@keyframes blink{0%,45%,49%,100%{scale:1}47%{scale:1 .08}}@keyframes sniff{50%{rotate:6deg;translate:0 4px}}@keyframes wag{from{rotate:-5deg}to{rotate:12deg}}@keyframes gather{to{scale:.15;opacity:0}}
+.offstage *,.offstage *:before,.offstage *:after,.economy :is(.bank,.falls,.rig *){animation-play-state:paused!important}
+.quiet .dusk,.asleep .dusk{transition:none}
+@media(prefers-reduced-motion:reduce){.dusk{transition:none}}

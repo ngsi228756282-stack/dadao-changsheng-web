@@ -1,0 +1,43 @@
+#items{padding:0 12px 22px;background:linear-gradient(#0d2726,#041616);scrollbar-width:thin}
+#dressing{position:relative;isolation:isolate;height:clamp(455px,86cqh,760px);overflow:hidden;background:linear-gradient(#031a20b8,transparent 33%,#04222450 70%,#061b1c),url(mountains.svg) 21% 50%/cover}
+#portrait{position:absolute;inset:7% 17% 9%;pointer-events:none;z-index:-1}
+#portrait #fullHero{position:absolute;inset:0;object-fit:contain;object-position:center;filter:drop-shadow(0 3px 10px #06151f)}
+#portrait[data-robe="1"] #fullHero{filter:drop-shadow(0 0 10px #edca87)}#portrait[data-robe="2"] #fullHero{filter:drop-shadow(0 0 12px #bfaaff)}
+#outfitLayer{position:absolute;inset:0;pointer-events:none}
+#bondRank{position:absolute;bottom:11%;left:50%;translate:-50%;font-size:13px;white-space:nowrap;color:#bcffe8;text-shadow:0 1px 4px black;background:#032321c9;border-radius:16px;padding:3px 7px;pointer-events:none}#bondRank:empty{display:none}
+.flash.grade4,.flash.grade5{color:#ffd5fc;border-color:#e4aeff;box-shadow:0 0 28px #cf74d39c}.flash.grade5{color:#ffc49d;border-color:#ff9e69}
+.mandala{position:absolute;top:37%;left:50%;translate:-50% -50%;width:min(89%,53cqh);aspect-ratio:1;border-radius:50%;border:4px double #ffe7a9ad;outline:1px dashed #ffebbc;outline-offset:10px;box-shadow:inset 0 0 40px #6cf2cc65,0 0 40px #ffe3b36b;animation:spin 70s linear infinite}
+.mandala:before{content:'';position:absolute;inset:5%;border-radius:50%;background:repeating-conic-gradient(#fff2a9 0 1deg,transparent 1deg 9deg);mask:radial-gradient(transparent 65%,black 65%)}
+#gearName,#suits{position:absolute;left:0;right:0;text-align:center;font:clamp(14px,2.3cqw,24px) var(--title);color:#ffecbc;text-shadow:0 2px 4px black;top:2%;letter-spacing:1px;pointer-events:none}
+#suits{top:auto;bottom:2%;font:14px/1.4 'Microsoft JhengHei',sans-serif}
+#dressing #gear{position:absolute;inset:9% 2% 10%;display:grid;grid-template-columns:26% 1fr 26%;grid-template-rows:repeat(6,minmax(0,1fr));gap:6px;pointer-events:none;margin:0}
+.tier0{--aura:#cecbb8}.tier1{--aura:#73e3ac}.tier2{--aura:#76baff}.tier3{--aura:#ffcf6d}.tier4{--aura:#d6a2ff}.tier5{--aura:#ff9c73}
+#gear .socket{min-width:0;display:flex;align-items:center;gap:6px;position:relative;pointer-events:auto;padding:3px;background:linear-gradient(90deg,#061f20fc,#09292acc);border-color:var(--aura,#a9a68e7a);color:var(--aura,#d8d4b9);text-align:left;font-size:14px;line-height:1.25;text-shadow:0 1px 4px #000}
+#gear .socket:nth-child(n+7){flex-direction:row-reverse;text-align:right}#gear .socket small{line-height:1.35;color:#cee2d6;font-size:12px;letter-spacing:0}
+#gear .socket svg,#gear .gearGem,#gear .hollow>svg{height:100%;max-width:40%;width:auto;aspect-ratio:1}#gear .gearGem svg{width:100%;max-width:100%}
+#gear .hollow svg{filter:grayscale(1);opacity:.46}
+.gearGem{flex:none;position:relative;display:inline-grid;place-items:center;overflow:hidden;isolation:isolate;aspect-ratio:1;width:52px;border:1px solid var(--aura);border-radius:8px;background:radial-gradient(color-mix(in srgb,var(--aura) 25%,#09202b),#031618);color:var(--aura)}
+.gearGem svg,#bag .gearGem svg{width:95%;height:95%;margin:0;filter:drop-shadow(0 2px 3px #0008)}
+.gearGem em{position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,transparent 30%,#fff8 50%,transparent 70%);animation:glint 4s infinite}
+.gearGem:has(em):after{content:'✦';position:absolute;top:10%;right:8%;color:#fff5cd;text-shadow:-17px 25px 2px currentColor,4px 18px 3px white;animation:shimmer 2s alternate infinite}
+@keyframes glint{0%,65%{translate:-120%}100%{translate:120%}}@keyframes shimmer{to{opacity:.2;scale:.7}}
+#soul{position:absolute;left:68%;top:38%;width:20%;animation:float 2.2s infinite alternate;filter:drop-shadow(0 0 12px #90fddb)}
+#soul:before{content:'';position:absolute;inset:-10%;border-radius:50%;border:2px dashed #ffeb9e;animation:spin 9s linear infinite}
+#soul .gearGem{width:100%;border-radius:50%;background:#0f58436e}
+#kitTools{padding:8px 0;border-block:var(--edge);color:var(--gold)}#kitTools summary{padding:7px;cursor:pointer;letter-spacing:2px}#kitTools p{color:#a6cbbd;font-size:14px}
+#outfits{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-evenly;padding:8px 0}#outfits button,#inspection button{padding:8px;margin:3px;font-size:14px;min-height:40px}
+#items .bagtools{display:flex;gap:4px;flex-wrap:wrap}#items .bagtools>*{min-width:0;flex:1 0 105px}
+#items #bag{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:7px}
+#bag article{min-width:0;display:grid;grid-template-columns:52px minmax(0,1fr);gap:7px;padding:10px;background:linear-gradient(110deg,#133b38,#0a2222);color:var(--aura);border-left:2px solid var(--aura)}
+#bag article footer{grid-column:1/-1;margin:0;max-width:none;display:flex}#bag article button{min-height:40px;flex:1;padding:6px 3px}
+#inspection{width:min(480px,96vw);max-height:90svh;overflow:auto;scrollbar-width:thin;padding:25px}
+#inspection #inspectClose{position:absolute;top:7px;right:7px;font-size:24px;border:none;background:none}
+.inspectTitle{display:flex;align-items:center;gap:14px;font:22px var(--title);color:var(--aura);padding-right:20px}.inspectTitle small{display:block;font:15px/1.8 sans-serif;color:#bddecf}
+.inspectTitle .gearGem{width:70px}#inspection select{max-width:100%;font-size:15px}.craftTabs{display:grid;grid-template-columns:repeat(4,1fr)}.craftTabs button:disabled{opacity:1;background:#216153}
+#craftNote{position:sticky;bottom:0;left:0;display:block;transform:none;text-align:center;margin:8px auto}
+#inspection p{font-size:15px;line-height:1.8}#inspection .gain{color:var(--jade)}#inspection .loss{color:#ffae91}
+body.economy :is(.gearGem em,.gearGem:after,.mandala){display:none}body.economy #soul,body.economy #soul:before{animation:none}
+@media(max-width:870px){#play[data-view=items] #scene{height:clamp(520px,78svh,820px)}}
+@container (max-width:620px){#dressing #gear{grid-template-columns:21% 1fr 21%;gap:4px}#gear .socket,#gear .socket:nth-child(n+7){flex-direction:column;gap:0;text-align:center;justify-content:center;font-size:12px}#gear .socket small{display:none}#gear .socket .gearGem,#gear .socket.hollow svg{height:64%;max-width:95%}#portrait{inset:10% 13% 9%}#soul{left:68%;width:15%}#gearName{font-size:15px;letter-spacing:0}#suits{font-size:12px;letter-spacing:0}}
+@media(max-height:520px) and (orientation:landscape){#play[data-view=items] #scene{height:90svh;min-height:340px}#dressing{height:450px}#inspection{width:min(630px,96vw);padding:16px 24px}}
+@media(prefers-reduced-motion:reduce){.gearGem:after,#soul:before{animation:none!important}}

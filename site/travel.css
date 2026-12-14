@@ -1,0 +1,32 @@
+#play:not([data-view=trip]) :is(#trail,#horizon),#play[data-view=trip] aside:not(#trail),#play[data-view=trip] #scene>:not(#horizon,#effects,#sparks),#play[data-view=trip] #effects>:not(.rise,.slash,.hit,.rare){display:none}
+#horizon,.tr-world,.tr-bg{position:absolute;inset:0;overflow:hidden}
+.tr-world{background:url(realm-map.svg) center/100% 100%}
+.tr-title,.tr-route,.tr-hud{position:absolute;text-align:center;left:0;right:0;color:#fff1c4;text-shadow:0 2px 5px #000;font:clamp(18px,3cqw,28px) var(--title);letter-spacing:.14em;background:linear-gradient(#021017b0,transparent);padding:12px 0 30px;pointer-events:none}
+.tr-route{top:auto;bottom:0;padding:35px 0 12px;background:linear-gradient(transparent,#021719ee);font:clamp(13px,2cqw,18px)/1.5 var(--title);letter-spacing:1px}
+#horizon [data-region]{position:absolute;translate:-50% -50%;display:grid;justify-items:center;gap:6px;font:clamp(13px,2.1cqw,20px) var(--title);background:linear-gradient(transparent 42%,#031b20ec 57% 96%,transparent);border:none;color:#fff3ce;white-space:nowrap;padding:6px 9px;text-shadow:0 2px 4px black}
+#horizon [data-region] i{display:block;width:17px;height:17px;rotate:45deg;border:3px double #ffdb93;background:#10796c;box-shadow:0 0 12px #8affc8}
+#horizon .sealedLand i{background:#403e36;box-shadow:none;border-color:#a59a80}
+#horizon [aria-pressed=true] i{background:#ffdc73;box-shadow:0 0 9px 4px #ffbc68;scale:1.35}
+#horizon [aria-pressed=true]{color:#ffde70;border-bottom:1px solid #eac478}
+.tr-bg{background:linear-gradient(transparent 50%,#051e24),url(mountains.svg) var(--pos) center/cover;filter:hue-rotate(var(--h))}
+#horizon:is([data-area="1"],[data-area="3"],[data-area="6"],[data-area="9"]) .tr-bg{background-image:linear-gradient(transparent,#081f25aa),url(valley.svg)}
+#horizon:is([data-area="0"],[data-area="4"]) .tr-bg{background:url(bamboo.svg) center/cover,url(mountains.svg) var(--pos) center/cover}
+#horizon:is([data-area="2"],[data-area="7"],[data-area="10"]) .tr-bg{background:url(sanctuary.svg) center/cover,url(mountains.svg) var(--pos) center/cover}
+.tr-hero,.tr-foe{position:absolute;left:3%;bottom:18%;width:34%;height:42%;animation:float 4s ease-in-out alternate infinite}
+.tr-foe{left:auto;right:5%;width:43%;height:46%}.tr-foe svg{width:100%;height:100%;filter:drop-shadow(0 3px 12px #81ffdca1)}
+.tr-foe.giant{width:62%;height:65%;bottom:13%;right:1%;animation:arrive .8s both,float 3s 1s infinite alternate}
+@keyframes arrive{from{scale:.4;opacity:.1;filter:brightness(4)}65%{scale:1.15;filter:brightness(2)}}
+.tr-hud{z-index:1;font-size:clamp(17px,3.5cqw,32px);background:linear-gradient(#020e17e8,transparent)}
+.tr-hud progress{display:block;margin:8px auto;width:71%;height:13px;accent-color:#ea6557}.tr-hud p{margin:4px;font-size:16px}
+.tr-hud .danger{color:#ffdda9;background:#8b200da1;animation:glow .5s infinite alternate}
+#play[data-view=trip] .hit{left:52%;font-size:clamp(18px,4cqw,32px)}
+#trail{display:block;padding:13px;overflow:auto;scrollbar-width:thin;overflow-wrap:anywhere;color:#cbe3d3;font-size:14px;line-height:1.7}
+#trail :is(button,input,select){min-height:39px;margin:3px 2px;padding:7px 8px;font-size:14px;max-width:98%}
+#trail input,#trail select{width:97%;color:#a6e7ca}#trail label{letter-spacing:1px;margin:12px 0;font-size:14px}
+#trail button[data-trip=start],#trail button[data-trip=next]{width:98%;background:#17473f}
+#play #trail h3{margin-top:10px}#trail strong{color:var(--gold)}#trail p{margin:8px 0}
+.tr-row{padding:12px 0;border-bottom:var(--edge)}.tr-tabs{display:flex;flex-wrap:wrap;position:sticky;top:-13px;background:#0a2422;padding:6px 0;z-index:1}
+#trail .tr-tabs button{flex:auto;padding-inline:4px}.tr-tabs [aria-pressed=true]{background:#296150;color:#fff2b4}
+@media(max-width:870px){#trail{order:0;max-height:470px}#play[data-view=trip] #scene{height:clamp(410px,90vw,570px)}#trail button{min-height:43px}}
+@media(max-width:620px){#paths button{font-size:13px;letter-spacing:0}#paths svg{width:22px;height:22px}#badge{font-size:9px}#horizon [data-region]{font-size:12px;padding-inline:3px}.tr-hud p{font-size:14px}.tr-foe.giant{bottom:20%;height:52%}.tr-route{font-size:12px;letter-spacing:0}}
+@media(prefers-reduced-motion:reduce){#horizon *{animation:none!important}}

@@ -1,0 +1,98 @@
+#start:before{display:none}#start{background:linear-gradient(90deg,#08191a77,#07171633,#061914ba),url(assets/jade/grotto.webp) center/cover}
+#start .brand{top:4vh}#start .brand img{width:56px}#create{width:520px;padding:22px 30px}#create .ornament{display:none}
+.persona{display:flex;gap:12px;align-items:center;max-width:100%;text-align:left}.personInfo{min-width:0;flex:1}.personInfo small{display:block;font-size:13px;line-height:1.45;color:#bbd4c9;margin:6px 0}
+.pickSex,.lookInputs{display:grid;grid-template-columns:1fr 1fr;gap:7px}.pickSex button{display:flex;align-items:center;gap:6px;padding:6px;min-height:46px;font-size:15px}.pickSex img{width:38px;border-radius:50%;background:#33564e}.pickSex [aria-pressed=true]{border-color:#dbae65;color:#f7d691;background:#185348}
+.lookInputs label,#create .lookInputs label{font:14px/1.6 'Microsoft JhengHei',sans-serif;margin:4px 0;color:#e9d39f;min-width:0}.lookInputs select{width:100%;font-size:15px;min-height:40px;padding:5px}
+.lookStage,.paperDoll{position:relative;width:100%;height:100%;container-type:size}.lookStage{width:43%;height:355px;background:radial-gradient(#6583776b,transparent 68%)}
+#closet{width:min(760px,96vw);max-height:94svh;overflow:auto;padding:24px;text-align:center}#closet button{margin-block:5px}
+@media(min-width:1000px){#person .lookStage{position:absolute;left:-51vw;top:15%;height:82%;width:47vw}#start #create{position:relative;width:min(44vw,510px)}#start .brand{left:24%;top:3vh}#start .brand h1{font-size:56px}#start .brand small{display:none}}
+@media(max-width:999px){#start .brand img,#start .brand small{display:none}#start .brand{position:static;transform:none}#start .brand h1{font-size:32px}#start{padding:54px 9px 18px;flex-direction:column;gap:8px}#create,#closet{padding:14px}#person .lookStage{height:245px;width:34%}.pickSex button{font-size:13px;flex-direction:column;gap:2px}.lookInputs select{font-size:14px}#closet .lookStage{width:36%;height:280px}.persona{gap:5px}}
+body[data-sex="1"] .face{background-image:url(assets/jade/portrait1.webp),radial-gradient(#39796a,#082026)}
+body[data-sex="1"] :is(#hero,#duelist,#outfitLayer,.immortal,.tr-hero)>:is(.rig,img:not(.actionPose)),body[data-sex="1"] #fullHero{display:none!important}
+.visionRig .painted img,.paperDoll .painted img{position:absolute;inset:0;height:100%;width:100%;object-fit:contain}
+#scene .painted[data-actor=rapier] [data-layer=blade]{transform-origin:75% 32%}
+.painted[data-actor=lotus] [data-layer=silk]{transform-origin:26% 72%}
+.painted[data-actor=qing] [data-layer=silk]{transform-origin:31% 47%}
+.painted[data-actor^=fly] [data-layer=silk]{transform-origin:34% 57%}
+.painted[data-actor=beast1] [data-layer=head]{transform-origin:55% 29%}.painted[data-actor=beast2] [data-layer=wing]{transform-origin:58% 45%}.painted[data-actor=beast4] [data-layer=head]{transform-origin:32% 41%}
+#scene .painted[data-actor=beast2]{bottom:-6%}
+.visionRig>.rig{display:none}
+.paperDoll .painted,.visionRig .painted{filter:drop-shadow(0 8px 9px #00161088)}
+:is(body,.paperDoll)[data-aura="1"]{--glory:#65edca}:is(body,.paperDoll)[data-aura="2"]{--glory:#ffdd98}:is(body,.paperDoll)[data-aura="3"]{--glory:#d19aff}:is(body,.paperDoll)[data-aura="0"]{--glory:#03141070}
+:is(.paperDoll,#hero,#outfitLayer,#duelist,.tr-hero,.immortal) .painted{filter:drop-shadow(0 4px 9px var(--glory))}
+.painted[data-actor=stand]{--cx:52%;--cy:5%;--belt:43%;--neck:31%}.painted[data-actor=qing]{--cx:49%;--cy:1%;--belt:38%;--neck:26%}
+.painted[data-actor=stand],.painted[data-actor=qing]{--pin:none;--collar:none;--clasp:none}
+:is(body[data-style="1"] #scene,.paperDoll[data-style="1"]) .painted{--pin:url(assets/jade/charm-diadem.webp)}
+:is(body:not([data-robe="0"]) #scene,.paperDoll:not([data-robe="0"])) .painted{--clasp:url(assets/jade/charm-jade.webp)}
+:is(body:is([data-robe="2"],[data-robe="3"]) #scene,.paperDoll:is([data-robe="2"],[data-robe="3"])) .painted{--collar:url(assets/jade/charm-chain.webp)}
+:is(body[data-robe="3"] #scene,.paperDoll[data-robe="3"]) .painted{--pin:url(assets/jade/charm-diadem.webp);--clasp:url(assets/jade/charm-belt.webp)}
+.painted:is([data-actor=stand],[data-actor=qing]):before{content:'';z-index:1;position:absolute;inset:0;background:var(--pin) var(--cx) var(--cy)/13% auto no-repeat,var(--collar) var(--cx) var(--neck)/18% auto no-repeat,var(--clasp) var(--cx) var(--belt)/14% auto no-repeat}
+:is(body,.paperDoll)[data-ornament="1"]{--trinket:url(assets/jade/charm-jade.webp)}:is(body,.paperDoll)[data-ornament="2"]{--trinket:url(assets/jade/charm-pot.webp)}:is(body,.paperDoll)[data-ornament="3"]{--trinket:url(assets/jade/charm-mirror.webp)}:is(body,.paperDoll)[data-ornament="0"]{--trinket:none}
+:is(#outfitLayer,#hero,.paperDoll,.immortal,.visionRig) .painted:after{content:'';position:absolute;right:5%;top:35%;width:19%;aspect-ratio:1;background:var(--trinket) center/contain no-repeat;animation:float 3s alternate infinite ease-in-out}
+#valley.uncultivated .mountain{background-image:url(assets/jade/fallow.webp)}
+#valley .site:after{content:attr(data-build);font:12px sans-serif;color:#dddfc4;background:#061916d9;padding:1px 4px;border-radius:4px}
+#valley .site[data-build=已建]:after{display:none}#valley .site:is([data-build=施工中],[data-build=升級中]):after{color:#ffda87}#valley .site[data-build=高階]:after{color:#65ffbc}
+#valley .site[data-build=未開] span{opacity:.75}#valley .sprouts{left:22%;top:71%}
+#play #scene #valley[data-mode=forge] .mountain{background-image:url(assets/jade/forge.webp)}
+#valley[data-mode=forge] .site:not([data-site="5"]){visibility:hidden}
+#valley[data-mode=forge] :is(.sprouts,.animal,.mist){display:none}
+.leaveForge{display:none}#valley[data-mode=forge] .leaveForge{display:block;position:absolute;left:6%;bottom:9%;z-index:4}
+#mount[data-order="1"] .peak{background-image:url(assets/jade/order1.webp)}
+#mount[data-order="2"] .peak{background-image:url(assets/jade/order2.webp)}
+#mount[data-order="3"] .peak{background-image:url(assets/jade/order3.webp)}
+#mount[data-order="4"] .peak{background-image:url(assets/jade/order4.webp)}
+#mount[data-order="5"] .peak{background-image:url(assets/jade/order5.webp)}
+#mount[data-order="6"] .peak{background-image:url(assets/jade/order6.webp)}
+#mount[data-order="7"] .peak{background-image:url(assets/jade/order7.webp)}
+#mount .peak{background-size:100% 100%}
+#societyMap.geo .landscape,#horizon .tr-world{background:url(assets/jade/chart.webp) center/100% 100%}
+#horizon[data-area] .tr-bg{background:linear-gradient(#031a23a6,transparent 50%,#0216198f),var(--place) center/cover!important;filter:none!important}
+#horizon[data-area="0"]{--place:url(assets/jade/area0.webp)}#horizon[data-area="1"]{--place:url(assets/jade/area1.webp)}
+#horizon[data-area="2"]{--place:url(assets/jade/area2.webp)}#horizon[data-area="3"]{--place:url(assets/jade/area3.webp)}
+#horizon[data-area="4"]{--place:url(assets/jade/area4.webp)}#horizon[data-area="5"]{--place:url(assets/jade/area5.webp)}
+#horizon[data-area="6"]{--place:url(assets/jade/area6.webp)}#horizon[data-area="7"]{--place:url(assets/jade/area7.webp)}
+#horizon[data-area="8"]{--place:url(assets/jade/area8.webp)}#horizon[data-area="9"]{--place:url(assets/jade/area9.webp)}
+#horizon[data-area="10"]{--place:url(assets/jade/area10.webp)}#horizon[data-area="11"]{--place:url(assets/jade/area11.webp)}
+#summit[data-theme=shadow] .cloudgate,#vision.shadow{background:url(assets/jade/shadow.webp) center/cover;filter:none}
+#summit[data-theme=cloud] .cloudgate,#vision.ascend{background:url(assets/jade/heavens.webp) center/cover;filter:none}
+#societyMap[data-page="2"] .landscape{background:url(assets/jade/market.webp) center/cover}
+#societyMap.auctionRoom .landscape{background:url(assets/jade/auction.webp) center/cover}
+#societyMap:is([data-page="2"],[data-page="3"]) .worldScene{display:none}
+#lotFind{width:100%;margin:6px 0;min-height:42px}
+#court .masterArt{width:min(100%,260px);height:auto;display:block;margin:auto;mask-image:linear-gradient(black 85%,transparent)}
+#scene .worldScene .masterArt{height:96%;width:auto;max-width:100%;object-fit:contain;mask-image:linear-gradient(black 80%,transparent)}
+#societyMap[data-page="1"] .worldScene{inset:12% 5%;background:none}
+#gazette .news-row,#court .sg-row,#oracle .dao-row{padding:12px 5px;border:0;border-bottom:1px solid #c49f5733;line-height:1.65}
+#gazette .news-row>b,#oracle .dao-row strong{color:#f6d092;font-size:17px}
+#play :is(#court,#gazette,#oracle,#land) :is(button,select){min-height:40px;font-size:14px}
+#play #paths button[data-view]{min-height:42px}
+#library .lb-art{animation:folioIn .48s ease-out}#library .lb-art .folio{width:66px;height:66px;display:block;border-radius:50%}
+@keyframes folioIn{from{transform:perspective(260px) rotateY(79deg);opacity:.45}}
+#play #gear .socket small{font-size:13px}#play #bag article{line-height:1.5}
+.atlasToken{width:30px;height:30px;display:inline-block;vertical-align:middle;flex:none;background:url(assets/jade/treasury.webp) 0 0/400% 800%;border-radius:7px}
+.lb-emblem .atlasToken{width:100%;height:100%;border-radius:50%}#library .lb-art .atlasToken{width:clamp(44px,8cqw,80px);height:auto;aspect-ratio:1}
+#hall .ha-art .atlasToken{width:44px;height:44px}#hall .elixir{border:1px solid #c2a378;border-radius:50%}#hall .elixir:is(.rank3,.rank4){border:2px solid #ffe391;box-shadow:0 0 8px #ffe36b88}
+#valley .sprouts .plant{width:3cqw;height:3cqw;border-radius:50%}
+#library .lb-heading{background:linear-gradient(100deg,#75552e36,transparent);padding:10px}
+#scene #valley .site{touch-action:manipulation}
+@media(max-width:600px){#play #paths button[data-view]{font-size:15px;min-height:49px}#play #items .bagHeading{gap:4px}#play #count{font-size:15px}#birth{font-size:13px}#play #paths #shortcuts button{font-size:14px;min-height:42px;overflow-wrap:anywhere}}
+@media(max-height:500px) and (orientation:landscape){#play{display:grid;grid-template-columns:100px minmax(0,1fr);height:auto;grid-template-rows:auto auto auto}#play #paths{grid-column:1;grid-row:1/4;display:flex;flex-direction:column;max-height:90svh;overflow:auto}#play #paths button[data-view]{width:100%;min-height:44px;flex:none}#play #scene{grid-column:2;height:84svh;min-height:325px}#play aside,#play #journal{grid-column:2}#play #shortcuts{flex-direction:column;flex:none}#play #paths #shortcuts button{min-height:44px}}
+.paperDoll .painted{width:min(100cqw,100cqh * var(--ratio))}
+.painted[data-actor^=robe]{--pin:none;--collar:none;--clasp:none;--cx:50%;--cy:3%;--neck:25%;--belt:40%}
+.painted[data-actor^=robe]:before{content:'';position:absolute;inset:0;z-index:1;background:var(--pin) var(--cx) var(--cy)/12% auto no-repeat,var(--collar) var(--cx) var(--neck)/17% auto no-repeat,var(--clasp) var(--cx) var(--belt)/12% auto no-repeat}
+#play #scene #summit .immortal.illustrated{animation:none}
+#scene .actionPose{position:absolute;inset:0;object-fit:contain;pointer-events:none}
+#scene :has(>.actionPose)>.painted{visibility:hidden}
+#scene .painted[data-actor=rapier] img[data-layer=hair]{transform-origin:42% 26%}
+#scene .painted[data-actor=beast4] img[data-layer=head]{animation-duration:2.6s}
+#scene .tr-foe.giant img{animation:bossIn .68s ease-out both}
+@keyframes bossIn{from{opacity:0;translate:12% -12%;filter:blur(6px)}to{opacity:1}}
+#scene .tr-foe.giant.raging img{filter:drop-shadow(0 0 14px #ffc378)}
+#scene .tr-foe.giant.charging img{animation:bossPower .74s ease-in-out alternate infinite}
+@keyframes bossPower{to{scale:1.04;translate:-5% -2%;filter:brightness(1.25)}}
+#play #scene .tr-foe.giant img,#skyBeast img{object-fit:contain;filter:drop-shadow(0 10px 6px #06141388)}
+#play #scene .tr-foe.giant[data-phase="2"] img{rotate:-4deg}#play #scene .tr-foe.giant[data-phase="3"] img{scale:1.07;translate:-3% -4%}
+#dress,#openBag{min-height:42px}#dress{float:left;margin:4px;font-size:14px;padding:5px 9px}#kitTools summary{text-align:center}
+#overflow{display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:5px 0 12px;color:#bdd9cd;font-size:14px}#auditBag{margin-right:auto}#overflow button{padding:4px 8px}
+#items #bag.tiles{grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:9px}#items .bagtools>*{min-height:42px}
+@media(max-width:480px){#kitTools{clear:both}#play #items #gear .socket{font-size:13px}#play #items #bag.tiles{grid-template-columns:repeat(4,1fr)}}

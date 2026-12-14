@@ -1,0 +1,32 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 320">
+<title>鐵羽鷹</title>
+<defs>
+<linearGradient id="iron" x2=".33" y2="1"><stop stop-color="#ddeaf7"/><stop offset=".28" stop-color="#6482a0"/><stop offset=".68" stop-color="#2b3655"/><stop offset="1" stop-color="#101425"/></linearGradient>
+<linearGradient id="gold" x2=".24" y2="1"><stop stop-color="#fffee4"/><stop offset=".55" stop-color="#ffca5f"/><stop offset="1" stop-color="#90411b"/></linearGradient>
+<radialGradient id="g"><stop stop-color="#fff"/><stop offset=".28" stop-color="#ffb600"/><stop offset="1" stop-color="#ff6300" stop-opacity="0"/></radialGradient>
+<g id="f"><path fill="url(#iron)" stroke="#131b32" stroke-width="2" d="M0 0Q98-21 169-55Q155-25 90 4L106 2Q67 28 6 29Z"/><path fill="#a7bfd0" d="M32 10Q108-7 165-51Q135-20 32 10Z"/><path fill="url(#gold)" d="M105-29L116-22 135-39 122-22 128-19 153-37 126-13 108-21Z"/></g>
+<g id="wing">
+<use href="#f" transform="rotate(39) scale(.87)"/><use href="#f" transform="rotate(29)"/><use href="#f" transform="rotate(19) scale(1.1)"/><use href="#f" transform="rotate(9) scale(1.17)"/><use href="#f" transform="rotate(-1) scale(1.16)"/><use href="#f" transform="rotate(-11) scale(1.14)"/><use href="#f" transform="rotate(-21) scale(1.05)"/>
+<use href="#f" transform="translate(-30 23) rotate(26) scale(.67)"/><use href="#f" transform="translate(-21 16) rotate(10) scale(.74)"/><use href="#f" transform="translate(-19 7) rotate(-6) scale(.8)"/><use href="#f" transform="translate(-15 0) rotate(-21) scale(.74)"/>
+</g>
+<g id="foot"><path fill="url(#gold)" stroke="#3d2a2d" stroke-width="2" d="M70 0L39 25Q8 9 6 44L15 37 26 41 19 55 33 55 46 43 60 52 54 35 85 16Z"/><path fill="#16162a" d="M14 32Q-3 35 6 56Q8 43 17 41ZM31 44Q12 49 24 66L34 50ZM52 47Q66 41 57 65L54 54Z"/></g>
+</defs>
+<use href="#wing" transform="translate(155 106) scale(-.72 .77) rotate(7)"/>
+<path fill="url(#iron)" stroke="#17213a" stroke-width="3" d="M115 91Q151 72 161 33L181 66 185 50Q202 94 224 126L180 173Z"/>
+<use href="#f" transform="translate(305 189) rotate(43)"/><use href="#f" transform="translate(308 178) rotate(34)"/><use href="#f" transform="translate(310 178) rotate(23)"/>
+<use href="#foot" transform="translate(49 204) scale(.85)"/>
+<path fill="url(#iron)" stroke="#151c31" stroke-width="3" d="M109 148Q172 73 241 118L369 185 345 191 386 215 364 216 383 239 309 223 326 240 241 224Q168 253 109 202Z"/>
+<use href="#foot" transform="translate(108 243) scale(1.04)"/>
+<path fill="url(#iron)" stroke="#192139" stroke-width="2" d="M250 182Q196 182 171 222L140 235 157 238 144 255 182 247 173 262Q229 248 250 182Z"/>
+<path fill="#9bbaca" d="M161 225L212 194 189 213 210 207 164 236 180 221ZM300 190L352 206 345 207 364 226 311 213Z"/>
+<use href="#wing" transform="translate(289 127)"/>
+<path fill="url(#iron)" stroke="#161e33" stroke-width="3" d="M160 151Q197 94 257 72L350 37 324 61 349 55 312 88 340 82 315 104 329 107 308 125 329 134 295 143 313 160 275 158 282 175 258 165Q204 207 160 151Z"/>
+<path fill="url(#gold)" d="M183 129Q217 87 334 47L297 69 306 71 256 87Q213 96 183 129M200 138Q258 73 291 94Q308 106 274 120Q244 131 248 113Q252 102 274 105Q245 115 266 116Q294 108 284 99Q254 86 200 138M223 142Q275 145 307 116Q284 155 223 142"/>
+<path fill="#fff7d0" stroke="#25243b" stroke-width="3" d="M56 156Q60 108 108 103L165 85 149 108 188 102 169 123 205 121 184 143 207 148 182 164 192 177 151 170 159 193 122 177 123 199 84 176Z"/>
+<path fill="#a6afbb" d="M89 155L159 117 135 146 180 134 146 157 163 165 111 157 121 169Z"/>
+<path fill="url(#gold)" stroke="#35273a" stroke-width="3" d="M71 141Q17 139 31 196Q44 168 86 176L104 159Z"/>
+<path fill="#191629" d="M31 189Q39 163 85 167L100 159 83 178Q43 169 31 189M51 159Q55 149 65 154ZM68 138L86 138 145 110 121 140 144 135 107 157 83 153Z"/>
+<ellipse cx="101" cy="140" rx="29" ry="21" fill="url(#g)"/><path fill="#fffdeb" d="M86 144L119 130Q107 154 86 144Z"/>
+<path fill="#fff2be" d="M36 162Q47 140 69 146ZM87 128L151 96 129 115ZM271 264L275 279 287 283 275 286 271 303 267 286 256 283 267 279ZM185 13L188 26 198 28 188 31 185 44 182 31 173 28 182 26Z"/>
+<path fill="none" stroke="#ffc95e" stroke-width="2" d="M75 212Q130 310 336 257M310 271Q398 264 477 219"/>
+</svg>

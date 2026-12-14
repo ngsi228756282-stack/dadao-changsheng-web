@@ -1,0 +1,31 @@
+/* Shared tools and reading rhythm; no additional remote artwork. */
+#desk,#modal{width:min(600px,95vw);max-height:88svh;overflow:auto;scrollbar-color:#548072 #061b1b;line-height:1.7}
+#desk::backdrop{background:#011012cf;backdrop-filter:blur(5px)}
+#dismiss{position:absolute;right:10px;top:9px;background:none;border:none;font:24px Arial}
+#deskTabs,.bagtools,#shortcuts{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+#deskTabs{padding-right:21px;border-bottom:var(--edge);padding-bottom:10px}
+#desk :is(button,input,select),.bagtools :is(button,input,select){font-size:15px;letter-spacing:0;padding:8px;min-height:41px;max-width:100%}
+#desk button{margin:2px}#deskTabs button:disabled{opacity:1;background:#246050}
+#desk label{display:flex;align-items:center;justify-content:space-between;font-size:15px;margin:10px 0;letter-spacing:0}
+#desk :is(select,input){width:44%;height:auto;color:var(--jade);accent-color:#45b58b}
+#desk progress{accent-color:var(--jade);width:100%}
+#desk h4,.ledger h4{font:20px 'DFKai-SB','Songti TC',serif;color:var(--gold);margin:14px 0 6px;letter-spacing:1px}
+#desk p,.ledger section{font-size:15px;line-height:1.85;color:#c6dbd1}
+.desk-row{padding:9px 0;border-bottom:1px solid #c6bc8744;display:flex;justify-content:space-between;gap:8px;overflow-wrap:anywhere}
+.desk-row b{color:var(--jade);font-weight:500;flex-shrink:0}.desk-row span{text-align:right}
+.ledger{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}.ledger strong{font-size:21px;color:var(--jade);align-self:center}
+.ledger svg{width:36px;height:36px;margin-right:5px}.ledger section{border-top:var(--edge)}
+.bagtools input{width:155px;flex:1;min-width:115px;height:43px}.bagtools{margin:0 0 14px}
+#paths #shortcuts{order:5;justify-content:center;margin-block:auto 12px;gap:5px}
+#paths #shortcuts button{display:block;width:92%;font:15px/1.35 var(--title);padding:6px;min-height:40px;height:auto;background:#0d322de8;border:1px solid #b89b636b;letter-spacing:0}
+#paths #shortcuts #guide{color:var(--jade);font-size:14px}
+.playing .blessing{top:28%;color:var(--jade);font-size:16px}
+.playing :is(.slash,.wave){animation-duration:calc(.52s * var(--motion,1))}
+.playing .hit{animation-duration:calc(.94s * var(--motion,1))}
+body.economy :is(#dust,#sparks,.mist,.current,.ha-hero i),body.asleep #effects{display:none!important}
+body.economy :is(.mountain,.landscape,.dao-wheel,#aura),body.asleep *,body.asleep *:before,body.asleep *:after{animation-play-state:paused!important}
+body.quiet *:before,body.quiet *:after{animation:none!important}
+.playing.large-ui :is(aside p,aside button,aside label,aside select,#entries,article,.ha-card p,.lb-desc,.desk-row){font-size:17px!important;line-height:1.6}
+.playing button:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+@media(max-width:870px){#paths #shortcuts{flex-basis:100%;grid-column:1/-1;margin:0;flex-wrap:nowrap}#paths #shortcuts button{width:auto;flex:1;margin:3px}#paths{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}#paths button[data-view]{justify-content:center;padding:0;min-width:0}#desk,#modal{padding:22px 16px}.bagtools button{font-size:14px}}
+@media(max-width:520px){.ledger{display:block}.ledger strong{display:block;margin-bottom:14px}.desk-row{flex-wrap:wrap}.desk-row span{text-align:left}#deskTabs button{font-size:14px}#paths button[data-view]{flex-direction:column;height:58px;gap:2px;font-size:14px}#play button{touch-action:manipulation}#entries{font-size:14px}#desk label{flex-wrap:wrap;gap:6px}}

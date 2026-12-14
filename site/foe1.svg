@@ -1,0 +1,35 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300">
+<title>霜鱗蛇</title>
+<defs>
+<linearGradient id="ice" x2="0" y2="1"><stop stop-color="#f2ffff"/><stop offset=".21" stop-color="#7be5ff"/><stop offset=".52" stop-color="#4081c4"/><stop offset=".83" stop-color="#20275e"/><stop offset="1" stop-color="#68cdff"/></linearGradient>
+<linearGradient id="neck" x2="1" y2=".2"><stop stop-color="#e8fffe"/><stop offset=".32" stop-color="#91e2ff"/><stop offset=".36" stop-color="#35478a"/><stop offset=".7" stop-color="#327eba"/><stop offset="1" stop-color="#aefaff"/></linearGradient>
+<radialGradient id="g"><stop stop-color="#fff"/><stop offset=".38" stop-color="#25faff"/><stop offset="1" stop-color="#0cf" stop-opacity="0"/></radialGradient>
+<pattern id="s" patternUnits="userSpaceOnUse" width="26" height="20"><path fill="none" stroke="#cafbff" stroke-opacity=".58" d="M0 0Q4 8 13 10Q22 8 26 0M-13 10Q0 30 13 10Q26 30 39 10"/></pattern>
+<g id="shard"><path fill="url(#ice)" stroke="#215593" d="M0 0L9-28 37-51 24-12Z"/><path fill="#eaffff" d="M0 0L37-51 9-25Z"/></g>
+<path id="coil" d="M206 215C305 115 479 153 449 236Q433 294 216 269L227 237Q432 255 383 218Q331 177 263 235Z"/>
+<path id="bend" d="M118 85C291 53 314 169 220 209C189 223 115 226 145 247Q168 260 300 230C386 209 400 271 324 281C202 301 66 302 69 241C72 175 213 193 206 147Q202 116 112 128Z"/>
+</defs>
+<path fill="none" stroke="#7be6ff" stroke-width="2" d="M45 240C5 204 185 187 320 119S457 31 417 37M288 121Q429 64 431 41"/>
+<g fill="url(#ice)" stroke="#172b62" stroke-width="3">
+<path d="M358 207C464 189 355 90 457 51C396 117 527 180 395 237Z"/>
+<use href="#coil"/>
+</g>
+<use href="#coil" fill="url(#s)"/>
+<use href="#shard" transform="translate(408 114) rotate(-21) scale(1.4)"/>
+<use href="#shard" x="427" y="120"/><use href="#shard" transform="translate(201 91) scale(1.5)"/><use href="#shard" x="245" y="102"/><use href="#shard" x="267" y="134"/>
+<use href="#bend" fill="url(#ice)" stroke="#172b62" stroke-width="3"/>
+<use href="#bend" fill="url(#s)"/>
+<path fill="url(#neck)" d="M126 86Q283 60 279 150Q267 205 180 220L162 186Q259 134 125 127Z"/>
+<path fill="#173869" d="M160 98Q263 98 241 172L257 146Q246 187 182 208Q242 169 207 123Z"/>
+<path fill="none" stroke="#5590bf" stroke-width="2" d="M171 115L179 127M188 116L193 132M207 120L203 137M221 132L208 144M225 148L207 153M224 164L200 165M216 178L189 172M201 190L179 177M183 200L164 184M162 205L150 190"/>
+<g fill="#ecffff"><path d="M166 86Q269 69 276 145Q251 85 166 86M78 231Q87 200 151 193Q99 205 78 231M155 260Q311 242 331 231Q297 253 155 260M286 169Q367 131 428 180Q355 144 286 169M428 99Q418 123 438 155Q408 130 428 99"/></g>
+<path fill="#58b8fa" d="M67 126Q31 178 6 167L24 166 7 152Q29 169 58 124Z"/>
+<path fill="#152355" stroke="#12224f" stroke-width="3" d="M41 111L62 147Q98 153 168 100Z"/>
+<path fill="#e6ffff" d="M50 113Q46 137 57 143L63 113ZM77 111L79 129 88 108ZM62 145L72 133 77 141Z"/>
+<path fill="url(#ice)" stroke="#162c5c" stroke-width="3" d="M30 103L72 74Q84 43 133 56L209 8 181 56 221 46 188 80 202 83 155 105Q133 135 103 129L124 110Q92 107 42 121Z"/>
+<path fill="#eaffff" d="M34 104L89 70 64 99 50 101 44 113ZM114 63L202 15 169 51 151 48ZM140 93L212 51 182 78ZM65 145L120 124Q100 144 65 145Z"/>
+<path fill="#162c5c" d="M41 105L54 99 50 106ZM67 98L86 85 79 81 152 60 117 89 148 80 103 105 114 94Z"/>
+<ellipse cx="102" cy="85" rx="27" ry="19" fill="url(#g)"/><path fill="white" d="M86 89L122 76Q107 97 86 89Z"/><path fill="#1668a2" d="M102 82L106 81 104 92Z"/>
+<path fill="none" stroke="#fff2cc" stroke-width="2" d="M213 92Q265 110 245 183M225 93Q271 115 252 175M230 138L254 120 268 145 246 164Z"/>
+<path fill="#bfffff" d="M239 138L252 128 259 143 248 156ZM316 64L322 86 333 90 322 93 316 116 312 93 300 89 312 86ZM61 28L65 45 74 47 65 50 61 66 57 50 48 47 58 44ZM463 204L466 216 475 219 466 222 463 235 460 222 451 219 460 216Z"/>
+</svg>

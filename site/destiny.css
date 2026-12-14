@@ -1,0 +1,31 @@
+#play:not([data-view=tao]) :is(#summit,#oracle),#play[data-view=tao] aside:not(#oracle),#play[data-view=tao] #scene>:not(#summit,#sparks){display:none}
+#summit,.cloudgate,#bolts{position:absolute;inset:0;overflow:hidden}
+.cloudgate,#vision{background:linear-gradient(#041627b8,transparent 50%,#011e22),url(mountains.svg) 22% center/cover}
+[data-theme=shadow] .cloudgate,#vision.shadow{filter:hue-rotate(125deg)}
+[data-theme=storm] .cloudgate{filter:brightness(.65) hue-rotate(65deg)}
+[data-theme=cloud] .cloudgate{filter:brightness(1.45) saturate(.75)}
+.dao-wheel{position:absolute;top:48%;left:50%;translate:-50% -50%;width:min(66cqh,72cqw);aspect-ratio:1;border:4px double #e8d589;border-radius:50%;box-shadow:inset 0 0 42px #ffd97c6b,0 0 30px #ffd66c66;animation:spin 95s linear infinite}
+.dao-wheel:before{content:'';position:absolute;inset:12%;border-radius:50%;border:2px dashed #faecb4b0;box-shadow:0 0 20px var(--jade)}
+.dao-wheel i{position:absolute;inset:0;rotate:var(--r);text-align:center;color:#fff5b7;text-shadow:0 1px 8px #000;font:clamp(15px,3cqw,26px) var(--title)}
+#summit .immortal{position:absolute;left:24%;width:52%;height:56%;bottom:22%;animation:float 4s infinite alternate}
+#summit.skybattle .immortal{left:0;width:34%}#skyBeast{position:absolute;inset:25% 1% 17% 37%}#skyBeast svg{width:100%;height:100%}
+#destitle,#desfoot,#omens{text-align:center;color:#ffe7ab;position:absolute;inset:6% 2% auto;letter-spacing:3px;font:clamp(20px,4cqw,35px) var(--title);text-shadow:0 2px 7px #001312}
+#desfoot{top:auto;bottom:6%;font:16px/1.7 serif;letter-spacing:1px}
+#oracle{display:block;overflow:auto;padding:12px;scrollbar-width:thin;font-size:14px;line-height:1.65;overflow-wrap:anywhere}
+#oracle :is(input,button,select){max-width:98%;font-size:14px;padding:8px;margin:3px 2px;min-height:40px}
+#oracle label{font-size:14px;margin:10px 0;letter-spacing:1px}#oracle input,#oracle select{width:97%;color:var(--jade)}
+.dao-tabs{display:grid;grid-template-columns:repeat(4,1fr);position:sticky;top:-12px;background:#092725;z-index:2;padding:4px 0}
+#oracle .dao-tabs button{padding:5px 1px;font-size:13px}#oracle .dao-tabs button:disabled{background:#215844;opacity:1}
+.dao-row{border-bottom:var(--edge);padding:12px 0}.dao-row p{margin:7px 0}.dao-row strong{color:var(--gold);font:19px var(--title)}
+#vision{width:min(800px,96vw);height:min(580px,78svh);border:1px solid var(--gold);padding:0;overflow:hidden}
+#vision:before,#vision:after{content:'';position:absolute;inset:0;background:url(hero.svg) center 68%/43% auto no-repeat;filter:drop-shadow(0 0 22px #74ffe8)}
+#vision:after{inset:58% 20% 22%;border:4px double #ffc;text-align:center;border-radius:50%;background:#42d4c64a;animation:pool 1.4s infinite}
+#vision.ascend:after,#vision.cycle:after{inset:10% 23%;background:radial-gradient(#fff6bd66,transparent 70%);box-shadow:0 0 80px #fff6af,inset 0 0 75px #fff6af}
+#vision.cycle:after{border-style:dashed;animation:spin 2s linear infinite}
+#bolts svg{width:100%;height:100%;filter:drop-shadow(0 0 8px #a9bfff);animation:thunder .54s infinite}
+#vision:not(.storm) #bolts svg{display:none}#vision.ascend #bolts{background:linear-gradient(90deg,transparent 30%,#fff7b277,transparent 70%)}
+@keyframes thunder{0%,100%{opacity:0}40%{opacity:1}80%{opacity:.35}}
+#vision #skip{position:absolute;bottom:4%;right:5%;z-index:2}#omens{z-index:1;font-size:24px}
+@media(max-width:870px){#oracle{order:0;max-height:470px}#play[data-view=tao] #scene{height:380px}}
+@media(max-width:620px){#paths{display:grid;grid-template-columns:repeat(5,1fr)}#paths button{height:51px;flex-direction:row;gap:1px}#paths svg{width:19px;height:19px}#desfoot{font-size:14px}}
+@media(prefers-reduced-motion:reduce){#summit *,#vision:after{animation:none!important}}

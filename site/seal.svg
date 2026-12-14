@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="1024" height="1024">
+<title>玉闕長生 · 雲山一劍</title>
+<defs><radialGradient id="ink" cy=".68"><stop stop-color="#33917d"/><stop offset=".7" stop-color="#0c3940"/><stop offset="1" stop-color="#031920"/></radialGradient><linearGradient id="leaf" x2=".3" y2="1"><stop stop-color="#fffbce"/><stop offset=".55" stop-color="#e7bb6f"/><stop offset="1" stop-color="#99723a"/></linearGradient></defs>
+<rect width="128" height="128" fill="url(#ink)" rx="26"/>
+<g stroke="url(#leaf)" fill="none"><circle cx="64" cy="64" r="51" stroke-width="2"/><circle cx="64" cy="64" r="47" stroke-dasharray="1 5"/></g>
+<path fill="#9bf8d9" d="M9 90Q26 85 43 49L40 71L64 33L90 77L85 58Q103 86 120 87L85 85L64 63L43 85Z"/>
+<path fill="url(#leaf)" d="M64 6L74 66L66 79V30L62 79L54 66ZM26 70Q64 89 102 70L82 88L69 85L67 102L64 110L60 102L59 85L46 88Z"/>
+<path d="M13 89Q43 98 60 89M72 95Q89 99 117 89" fill="none" stroke="#ffedbe" stroke-width="2"/><circle cx="89" cy="38" r="8" fill="#ef7651"/></svg>
